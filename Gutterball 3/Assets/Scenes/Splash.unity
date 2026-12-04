@@ -6424,6 +6424,52 @@ MonoBehaviour:
   - https://cdn.ghstatic.com/images/deluxe/300x150/200161.jpg
   - https://cdn.ghstatic.com/images/deluxe/300x150/201458.jpg
   lockBallMat: {fileID: 2100000, guid: 7995fe228353e6c4f92b8a1c95feee1f, type: 2}
+  crowdAudio: {fileID: 1278385210}
+  rollCrowd: {fileID: 1537199550}
+  sfx: {fileID: 1519350617}
+  rainPorch: {fileID: 311879101}
+  splashAudio: {fileID: 2001058571}
+  tubSplashs:
+  - {fileID: 8300000, guid: 62ee07105e6e5914286dccbac0301a0d, type: 3}
+  - {fileID: 8300000, guid: a52686ee8326f1642b1c561731ee5b3c, type: 3}
+  ironPinHits:
+  - {fileID: 8300000, guid: 8bd58d328e4d2a5488e3ccec2430b51c, type: 3}
+  - {fileID: 8300000, guid: 4dd91ce3a8fee1c4cafa6d5158c521c1, type: 3}
+  - {fileID: 8300000, guid: a93be4106feac744e9fa485f9ad31dab, type: 3}
+  - {fileID: 8300000, guid: 2cbd5584ef6a9fd478e0126764bc2e84, type: 3}
+  hit: {fileID: 1231986192026138, guid: 7211ac4a109d85049bf54415fe96d284, type: 3}
+  splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  bowling1: {fileID: 8300000, guid: 3b2602c4f9c2b054f811b1efeb7fb591, type: 3}
+  bowling2: {fileID: 8300000, guid: e5cf871c8b851b641b79399d1feae344, type: 3}
+  bowling4: {fileID: 8300000, guid: 8f2807b3205afa9438e8f3fd3fd74ca4, type: 3}
+  bowling6: {fileID: 8300000, guid: f80e7c0191adecb47a989b02eecbaade, type: 3}
+  bowling10: {fileID: 8300000, guid: b5363e041644ae3408b33f67d8666949, type: 3}
+  fireworks: {fileID: 1965914175575490, guid: 28de90910f3148046885e5da9d9ac94f, type: 3}
+  exploreClips:
+  - {fileID: 8300000, guid: 10878b84969efbd40ac5afffbd81031c, type: 3}
+  - {fileID: 8300000, guid: 71df6e10f690c8748b2e660be412d1e7, type: 3}
+  - {fileID: 8300000, guid: b163b4fcc43c8114f8f9ce9fc1fe4e0b, type: 3}
+  - {fileID: 8300000, guid: e782ca90b15c0ae4f800fca4f68e825e, type: 3}
+  - {fileID: 8300000, guid: 2c0b5c7e75e700d4f80e5a161ea33f51, type: 3}
+  - {fileID: 8300000, guid: e6de6d0e6a8b294468d14867f8d85c62, type: 3}
+  - {fileID: 8300000, guid: 5d6320393dbd15a4c8f4a70a2dbcd71e, type: 3}
+  - {fileID: 8300000, guid: af85d37bcf6b6f349ae0bd3d4b675114, type: 3}
+  - {fileID: 8300000, guid: cd5a4b6637f6c2e4fa4f1c6bda7b7e39, type: 3}
+  - {fileID: 8300000, guid: 40eb9e83749a27f49a3b1e81cfc32b7a, type: 3}
+  - {fileID: 8300000, guid: 7d2b82145c4f1894fa94b575e5c3c667, type: 3}
+  - {fileID: 8300000, guid: 03ed6ad63a725674a80cd0268b118ac2, type: 3}
+  explores:
+  - {fileID: 1341651171278120, guid: 54a292f74b21fd645901e6b6bdcab2ea, type: 3}
+  - {fileID: 1341651171278120, guid: 9cba28d4c221d314380bd54c31244837, type: 3}
+  - {fileID: 1341651171278120, guid: b153b1921eb90534aa5aa1bab9fbe2c9, type: 3}
+  - {fileID: 1341651171278120, guid: ddb7a6fd4c5e1924082ed6ad1a2923fe, type: 3}
+  - {fileID: 1341651171278120, guid: 7b4e09cccce744e4e912bbd237e9c238, type: 3}
+  bigExplores:
+  - {fileID: 1341651171278120, guid: 6becfc6be44296d4398e280d9a8cdd9b, type: 3}
+  - {fileID: 1341651171278120, guid: db90a59830cc40d4c85a43b0cc435a24, type: 3}
+  - {fileID: 1341651171278120, guid: 24a4c3e28aad57141a8b9436bd930869, type: 3}
+  - {fileID: 1341651171278120, guid: cddf82446a2c97c428faae226fb6a082, type: 3}
+  - {fileID: 1341651171278120, guid: 62c217ce9deec804dbb5a4e63f95dd43, type: 3}
   bowler: []
   r_hs: []
   w_hs: []

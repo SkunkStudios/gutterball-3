@@ -17,7 +17,7 @@ public class SeasonsToggle : MonoBehaviour
         {
             GetComponent<Toggle>().spriteState = halloweenToggle;
         }
-        else if (DateTime.Now.Month == 12)
+        else if (DateTime.Now.Month == 12 && DateTime.Now.Day <= 25)
         {
             GetComponent<Toggle>().spriteState = xmasToggle;
         }

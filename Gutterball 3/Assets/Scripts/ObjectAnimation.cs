@@ -121,10 +121,10 @@ public class ObjectAnimation : MonoBehaviour
                     GameObject pop = Instantiate(fireworks, objectTarget.position, Quaternion.identity) as GameObject;
                     var main = pop.GetComponent<ParticleSystem>().main;
                     main.startColor = pop.GetComponent<Fireworks>().colorFireworks[Random.Range(0, pop.GetComponent<Fireworks>().colorFireworks.Length)];
-                    Instantiate(game.bigExplores[Random.Range(0, game.bigExplores.Length)], objectTarget.position, Quaternion.identity);
+                    Instantiate(GameObject.FindObjectOfType<GameManager>().bigExplores[Random.Range(0, GameObject.FindObjectOfType<GameManager>().bigExplores.Length)], objectTarget.position, Quaternion.identity);
                     if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
                     {
-                        GameObject.FindObjectOfType<Ball>().splashAudio.PlayOneShot(game.exploreClips[Random.Range(0, game.exploreClips.Length)]);
+                        GameObject.FindObjectOfType<GameManager>().splashAudio.PlayOneShot(GameObject.FindObjectOfType<GameManager>().exploreClips[Random.Range(0, GameObject.FindObjectOfType<GameManager>().exploreClips.Length)]);
                     }
                     GameObject.FindObjectOfType<CameraShake>().Shake(20);
                 }
@@ -133,10 +133,10 @@ public class ObjectAnimation : MonoBehaviour
                     GameObject pop = Instantiate(fireworks, objectTarget.position, Quaternion.identity) as GameObject;
                     var main = pop.GetComponent<ParticleSystem>().main;
                     main.startColor = pop.GetComponent<Fireworks>().colorFireworks[Random.Range(0, pop.GetComponent<Fireworks>().colorFireworks.Length)];
-                    Instantiate(game.bigExplores[Random.Range(0, game.bigExplores.Length)], objectTarget.position, Quaternion.identity);
+                    Instantiate(GameObject.FindObjectOfType<GameManager>().bigExplores[Random.Range(0, GameObject.FindObjectOfType<GameManager>().bigExplores.Length)], objectTarget.position, Quaternion.identity);
                     if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
                     {
-                        GameObject.FindObjectOfType<Ball>().splashAudio.PlayOneShot(game.exploreClips[Random.Range(0, game.exploreClips.Length)]);
+                        GameObject.FindObjectOfType<GameManager>().splashAudio.PlayOneShot(GameObject.FindObjectOfType<GameManager>().exploreClips[Random.Range(0, GameObject.FindObjectOfType<GameManager>().exploreClips.Length)]);
                     }
                     GameObject.FindObjectOfType<CameraShake>().Shake(20);
                 }

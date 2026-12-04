@@ -27,7 +27,7 @@ public class SeasonsTexture : MonoBehaviour
                 GetComponent<Renderer>().materials[rendererIndex].mainTexture = halloweenTexture;
             }
         }
-        else if (DateTime.Now.Month == 12 && isXmas)
+        else if (DateTime.Now.Month == 12 && DateTime.Now.Day <= 25 && isXmas)
         {
             if (rendererIndex == 0)
             {

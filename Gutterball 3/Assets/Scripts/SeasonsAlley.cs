@@ -14,7 +14,7 @@ public class SeasonsAlley : MonoBehaviour
         {
             halloweenAlley.SetActive(true);
         }
-        else if (DateTime.Now.Month == 12 && xmasAlley != null)
+        else if (DateTime.Now.Month == 12 && DateTime.Now.Day <= 25 && xmasAlley != null)
         {
             xmasAlley.SetActive(true);
         }

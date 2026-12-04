@@ -12,7 +12,8 @@ public class HundredPin : MonoBehaviour
     private Vector3 pinStartPos;
     private bool pinRaise;
     private bool isSplash = true;
-    private bool isFall;
+    [HideInInspector]
+    public bool isFall;
 
     void Awake()
     {

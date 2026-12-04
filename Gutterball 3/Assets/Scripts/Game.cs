@@ -113,13 +113,9 @@ public class Game : MonoBehaviour
     public bool isPin = false;
     public PinCounter pinCounter;
     public AudioSource opening;
-    public AudioSource crowdAudio;
-    public AudioSource rollCrowd;
     public AudioSource winCrowd;
     public AudioSource commentatorAudio;
     public AudioSource fireworksMulti;
-    public AudioSource sfx;
-    public AudioSource rainPorch;
     public bool isSplit;
     public PinSplit[] pinSplits;
     public CameraFollow cameraFollow;
@@ -214,12 +210,6 @@ public class Game : MonoBehaviour
     public GameObject emailSent;
     public GameObject arrowBowler;
     public Button[] bowlerButton = new Button[4];
-    public AudioClip bowling1;
-    public AudioClip bowling2;
-    public AudioClip bowling4;
-    public AudioClip bowling6;
-    public AudioClip bowling10;
-    public GameObject fireworks;
     public GameObject[] falseScoreCardsUI;
     public GameObject gutterHintUI;
     public Text moneyText;
@@ -239,11 +229,9 @@ public class Game : MonoBehaviour
     public Button hyperBallButton;
     public Button lightningBallButton;
     public GameObject cloneBallTimesText;
-    public AudioClip[] exploreClips;
-    public GameObject[] explores;
-    public GameObject[] bigExplores;
     public Button playSongButton;
     public Button spareButton;
+    public Button ironPinButton;
     public Button hundredPinButton;
     public Button tournamentButton;
     public GameObject demoPinMode;
@@ -329,6 +317,7 @@ public class Game : MonoBehaviour
     public delegate void OnHighscoreListChanged(List<ScoreBowler> list);
     public static event OnHighscoreListChanged onHighscoreListChanged;
     private float holdDeleteDataTime = 0;
+    private int randomIronPin;
 
     void Awake()
     {
@@ -376,11 +365,11 @@ public class Game : MonoBehaviour
     void Start ()
 	{
         UnityWebRequest uwr = new UnityWebRequest();
-        if (GameObject.FindObjectOfType<GameManager>().gameDistribution == GameManager.GameDistribution.Agame && Application.platform != RuntimePlatform.WebGLPlayer || Application.platform == RuntimePlatform.WebGLPlayer && uwr.url != "kizi.com" && uwr.url != "kizi.com/games/gutterball-3-world-champion")
+        if (GameObject.FindObjectOfType<GameManager>().gameDistribution == GameManager.GameDistribution.Agame && Application.platform != RuntimePlatform.WebGLPlayer || Application.platform == RuntimePlatform.WebGLPlayer && uwr.url != "https://kizi.com/games/gutterball-3-world-champion")
         {
             agame.SetActive(true);
         }
-        else if (GameObject.FindObjectOfType<GameManager>().gameDistribution == GameManager.GameDistribution.Kizi && Application.platform != RuntimePlatform.WebGLPlayer || Application.platform == RuntimePlatform.WebGLPlayer && uwr.url == "kizi.com" || Application.platform == RuntimePlatform.WebGLPlayer && uwr.url == "kizi.com/games/gutterball-3-world-champion")
+        else if (GameObject.FindObjectOfType<GameManager>().gameDistribution == GameManager.GameDistribution.Kizi && Application.platform != RuntimePlatform.WebGLPlayer || Application.platform == RuntimePlatform.WebGLPlayer && uwr.url == "https://kizi.com/games/gutterball-3-world-champion")
         {
             kizi.SetActive(true);
         }
@@ -390,6 +379,7 @@ public class Game : MonoBehaviour
             demoPinMode.SetActive(true);
             demoSkillLevel.SetActive(true);
             spareButton.interactable = false;
+            ironPinButton.interactable = false;
             tournamentButton.interactable = false;
         }
         else
@@ -412,11 +402,7 @@ public class Game : MonoBehaviour
         }
         pinCounter.Reset();
         music = GameObject.FindGameObjectWithTag("Music").GetComponent<AudioSource>();
-        crowdAudio = GameObject.Find("Crowd").GetComponent<AudioSource>();
-        rollCrowd = GameObject.Find("RollingCrowd").GetComponent<AudioSource>();
         winCrowd = GameObject.Find("WinCrowd").GetComponent<AudioSource>();
-        sfx = GameObject.Find("SFXSource").GetComponent<AudioSource>();
-        rainPorch = GameObject.Find("RainPorch").GetComponent<AudioSource>();
         gameManager = GameObject.FindObjectOfType<GameManager>();
         gameManager.SavePrefs();
         if (GameManager.chooseAlleys != GameManager.Alley.Wacky)
@@ -498,6 +484,11 @@ public class Game : MonoBehaviour
                 scoreCards[0].SetActive(true);
                 playerName.SetActive(false);
                 break;
+            case GameManager.PinMode.IronPin:
+                maxBalls = 2;
+                scoreCards[1].SetActive(true);
+                playerName.SetActive(true);
+                break;
         }
         crowd = GameObject.FindObjectOfType<Crowd>();
         commentator = GameObject.FindObjectOfType<Commentator>();
@@ -514,9 +505,166 @@ public class Game : MonoBehaviour
         pins = GameObject.FindGameObjectsWithTag("Pin");
         replays = GameObject.FindObjectsOfType<ActionReplay>();
         reactIndex = Random.Range(0, GameObject.FindObjectOfType<PinSetter>().reacts.Length);
-        if (GameManager.pinGameMode == GameManager.PinMode.Spare)
+        if (GameManager.pinGameMode == GameManager.PinMode.Tenpin)
+        {
+            pin1.IronPinChange(false);
+            pin2.IronPinChange(false);
+            pin3.IronPinChange(false);
+            pin4.IronPinChange(false);
+            pin5.IronPinChange(false);
+            pin6.IronPinChange(false);
+            pin7.IronPinChange(false);
+            pin8.IronPinChange(false);
+            pin9.IronPinChange(false);
+            pin10.IronPinChange(false);
+        }
+        else if (GameManager.pinGameMode == GameManager.PinMode.Spare)
         {
             GameObject.FindObjectOfType<PinSetter>().ResetPinsFall();
+            pin1.IronPinChange(false);
+            pin2.IronPinChange(false);
+            pin3.IronPinChange(false);
+            pin4.IronPinChange(false);
+            pin5.IronPinChange(false);
+            pin6.IronPinChange(false);
+            pin7.IronPinChange(false);
+            pin8.IronPinChange(false);
+            pin9.IronPinChange(false);
+            pin10.IronPinChange(false);
+        }
+        else if (GameManager.pinGameMode == GameManager.PinMode.IronPin)
+        {
+            randomIronPin = Random.Range(0, 10);
+            if (randomIronPin == 0)
+            {
+                pin1.IronPinChange(true);
+                pin2.IronPinChange(false);
+                pin3.IronPinChange(false);
+                pin4.IronPinChange(false);
+                pin5.IronPinChange(false);
+                pin6.IronPinChange(false);
+                pin7.IronPinChange(false);
+                pin8.IronPinChange(false);
+                pin9.IronPinChange(false);
+                pin10.IronPinChange(false);
+            }
+            else if (randomIronPin == 1)
+            {
+                pin1.IronPinChange(false);
+                pin2.IronPinChange(true);
+                pin3.IronPinChange(false);
+                pin4.IronPinChange(false);
+                pin5.IronPinChange(false);
+                pin6.IronPinChange(false);
+                pin7.IronPinChange(false);
+                pin8.IronPinChange(false);
+                pin9.IronPinChange(false);
+                pin10.IronPinChange(false);
+            }
+            else if (randomIronPin == 2)
+            {
+                pin1.IronPinChange(false);
+                pin2.IronPinChange(false);
+                pin3.IronPinChange(true);
+                pin4.IronPinChange(false);
+                pin5.IronPinChange(false);
+                pin6.IronPinChange(false);
+                pin7.IronPinChange(false);
+                pin8.IronPinChange(false);
+                pin9.IronPinChange(false);
+                pin10.IronPinChange(false);
+            }
+            else if (randomIronPin == 3)
+            {
+                pin1.IronPinChange(false);
+                pin2.IronPinChange(false);
+                pin3.IronPinChange(false);
+                pin4.IronPinChange(true);
+                pin5.IronPinChange(false);
+                pin6.IronPinChange(false);
+                pin7.IronPinChange(false);
+                pin8.IronPinChange(false);
+                pin9.IronPinChange(false);
+                pin10.IronPinChange(false);
+            }
+            else if (randomIronPin == 4)
+            {
+                pin1.IronPinChange(false);
+                pin2.IronPinChange(false);
+                pin3.IronPinChange(false);
+                pin4.IronPinChange(false);
+                pin5.IronPinChange(true);
+                pin6.IronPinChange(false);
+                pin7.IronPinChange(false);
+                pin8.IronPinChange(false);
+                pin9.IronPinChange(false);
+                pin10.IronPinChange(false);
+            }
+            else if (randomIronPin == 5)
+            {
+                pin1.IronPinChange(false);
+                pin2.IronPinChange(false);
+                pin3.IronPinChange(false);
+                pin4.IronPinChange(false);
+                pin5.IronPinChange(false);
+                pin6.IronPinChange(true);
+                pin7.IronPinChange(false);
+                pin8.IronPinChange(false);
+                pin9.IronPinChange(false);
+                pin10.IronPinChange(false);
+            }
+            else if (randomIronPin == 6)
+            {
+                pin1.IronPinChange(false);
+                pin2.IronPinChange(false);
+                pin3.IronPinChange(false);
+                pin4.IronPinChange(false);
+                pin5.IronPinChange(false);
+                pin6.IronPinChange(false);
+                pin7.IronPinChange(true);
+                pin8.IronPinChange(false);
+                pin9.IronPinChange(false);
+                pin10.IronPinChange(false);
+            }
+            else if (randomIronPin == 7)
+            {
+                pin1.IronPinChange(false);
+                pin2.IronPinChange(false);
+                pin3.IronPinChange(false);
+                pin4.IronPinChange(false);
+                pin5.IronPinChange(false);
+                pin6.IronPinChange(false);
+                pin7.IronPinChange(false);
+                pin8.IronPinChange(true);
+                pin9.IronPinChange(false);
+                pin10.IronPinChange(false);
+            }
+            else if (randomIronPin == 8)
+            {
+                pin1.IronPinChange(false);
+                pin2.IronPinChange(false);
+                pin3.IronPinChange(false);
+                pin4.IronPinChange(false);
+                pin5.IronPinChange(false);
+                pin6.IronPinChange(false);
+                pin7.IronPinChange(false);
+                pin8.IronPinChange(false);
+                pin9.IronPinChange(true);
+                pin10.IronPinChange(false);
+            }
+            else if (randomIronPin == 9)
+            {
+                pin1.IronPinChange(false);
+                pin2.IronPinChange(false);
+                pin3.IronPinChange(false);
+                pin4.IronPinChange(false);
+                pin5.IronPinChange(false);
+                pin6.IronPinChange(false);
+                pin7.IronPinChange(false);
+                pin8.IronPinChange(false);
+                pin9.IronPinChange(false);
+                pin10.IronPinChange(true);
+            }
         }
         if (GameManager.isHighScore)
         {
@@ -530,6 +678,10 @@ public class Game : MonoBehaviour
                 {
                     if (PlayerPrefs.GetInt("SaveTournament") == 3)
                     {
+                        if (GameManager.isCrowd && GameManager.type == GameManager.GameState.Menu)
+                        {
+                            gameManager.sfx.PlayOneShot(Resources.Load<AudioClip>("Sound/s_applause_b"));
+                        }
                         tournamentWin.SetActive(true);
                         tournamentWinText.text = gameManager.bowler[GameManager.turnNameIndex1].playerName + " Win!";
                         if (PlayerPrefs.GetInt("TournamentComplete") == 0 && GameManager.difficulty == GameManager.Difficulty.Hard)
@@ -544,6 +696,10 @@ public class Game : MonoBehaviour
                     }
                     else if (PlayerPrefs.GetInt("SaveTournament") == 4)
                     {
+                        if (GameManager.isCrowd && GameManager.type == GameManager.GameState.Menu)
+                        {
+                            gameManager.sfx.PlayOneShot(Resources.Load<AudioClip>("Sound/s_applause_b"));
+                        }
                         tournamentWin.SetActive(true);
                         if (GameManager.tournamentFirstWin == 0)
                         {
@@ -576,6 +732,10 @@ public class Game : MonoBehaviour
                     }
                     else if (PlayerPrefs.GetInt("SaveTournament") == 5)
                     {
+                        if (GameManager.isCrowd && GameManager.type == GameManager.GameState.Menu)
+                        {
+                            gameManager.sfx.PlayOneShot(Resources.Load<AudioClip>("Sound/s_applause_b"));
+                        }
                         tournamentWin.SetActive(true);
                         if (GameManager.tournamentSemiFinal == 0)
                         {
@@ -592,6 +752,10 @@ public class Game : MonoBehaviour
                     }
                     else if (PlayerPrefs.GetInt("SaveTournament") == 6)
                     {
+                        if (GameManager.isCrowd && GameManager.type == GameManager.GameState.Menu)
+                        {
+                            gameManager.sfx.PlayOneShot(Resources.Load<AudioClip>("Sound/s_applause_b"));
+                        }
                         tournamentWin.SetActive(true);
                         tournamentWinText.text = gameManager.countriesObj[PlayerPrefs.GetInt("FinalTournament")].name + " Win!";
                     }
@@ -751,6 +915,7 @@ public class Game : MonoBehaviour
                 {
                     GameManager.startBall = 1;
                 }
+                GameManager.isStartBallsCPU = false;
                 playerName1.text = gameManager.bowler[GameManager.turnNameIndex1].playerName;
                 playerName2.text = gameManager.chooseBalls[gameManager.compuObj[GameManager.turnBallsCPU].cpuIndex].CPUName;
             }
@@ -1844,18 +2009,21 @@ public class Game : MonoBehaviour
 
     public void PinTimeA(float time)
 	{
-        if (time != 0)
+        if (GameManager.type != GameManager.GameState.EndGame)
         {
-            maxTimer = timer + time;
-        }
-        isWaitPin = true;
-        if (b != null)
-        {
-            StopCoroutine(b);
-        }
-        if (GameManager.type == GameManager.GameState.Replay)
-        {
-            GameManager.type = GameManager.GameState.Game;
+            if (time != 0)
+            {
+                maxTimer = timer + time;
+            }
+            isWaitPin = true;
+            if (b != null)
+            {
+                StopCoroutine(b);
+            }
+            if (GameManager.type == GameManager.GameState.Replay)
+            {
+                GameManager.type = GameManager.GameState.Game;
+            }
         }
     }
 
@@ -3295,7 +3463,7 @@ public class Game : MonoBehaviour
             if (pinCounts == 5 && PinCounter.pinCount > 0 && GameManager.type == GameManager.GameState.Replay || pinCounts == 6 && PinCounter.pinCount > 0 && GameManager.type == GameManager.GameState.Replay || pinCounts == 7 && PinCounter.pinCount > 0 && GameManager.type == GameManager.GameState.Replay || pinCounts == 8 && PinCounter.pinCount > 0 && GameManager.type == GameManager.GameState.Replay || pinCounts == 9 && PinCounter.pinCount > 0 && GameManager.type == GameManager.GameState.Replay || pinCounts == 10 && PinCounter.pinCount > 0 && GameManager.type == GameManager.GameState.Replay)
             {
                 VoiceMost();
-                crowdAudio.Stop();
+                gameManager.crowdAudio.Stop();
                 if (pinCounts == 5 || pinCounts == 6)
                 {
                     if (GameManager.isVoice || crowdType > Crowds.NoCrowd)
@@ -3331,7 +3499,7 @@ public class Game : MonoBehaviour
         if (GameManager.isVoice && GameManager.type != GameManager.GameState.Menu && maxBalls != 1)
         {
             commentator.Strike(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 1;
             commentatorAudio.Play();
         }
@@ -3350,7 +3518,7 @@ public class Game : MonoBehaviour
         if (GameManager.isVoice && GameManager.type != GameManager.GameState.Menu && maxBalls != 1)
         {
             commentator.Spare(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 1;
             commentatorAudio.Play();
         }
@@ -3369,7 +3537,7 @@ public class Game : MonoBehaviour
         if (GameManager.isVoice && GameManager.type != GameManager.GameState.Menu && maxBalls != 1)
         {
             commentator.Gutterball(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 1;
             commentatorAudio.Play();
         }
@@ -3392,7 +3560,7 @@ public class Game : MonoBehaviour
         if (GameManager.isVoice && GameManager.type != GameManager.GameState.Menu && maxBalls != 1)
         {
             commentator.Double(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 1;
             commentatorAudio.Play();
         }
@@ -3415,7 +3583,7 @@ public class Game : MonoBehaviour
         if (GameManager.isVoice && GameManager.type != GameManager.GameState.Menu && maxBalls != 1)
         {
             commentator.Turkey(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 1;
             commentatorAudio.Play();
         }
@@ -3434,7 +3602,7 @@ public class Game : MonoBehaviour
         if (GameManager.isVoice && GameManager.type != GameManager.GameState.Menu && maxBalls != 1)
         {
             commentator.Split(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 1;
             commentatorAudio.Play();
         }
@@ -3453,7 +3621,7 @@ public class Game : MonoBehaviour
         if (GameManager.isVoice && GameManager.type != GameManager.GameState.Menu && maxBalls != 1)
         {
             commentator.Split710(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 1;
             commentatorAudio.Play();
         }
@@ -3476,7 +3644,7 @@ public class Game : MonoBehaviour
         if (GameManager.isVoice && GameManager.type != GameManager.GameState.Menu && maxBalls != 1)
         {
             commentator.SplitPick(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 1;
             commentatorAudio.Play();
         }
@@ -3505,7 +3673,7 @@ public class Game : MonoBehaviour
         if (GameManager.isVoice && GameManager.type != GameManager.GameState.Menu && maxBalls != 1)
         {
             commentator.Few(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 1;
             commentatorAudio.Play();
         }
@@ -3520,7 +3688,7 @@ public class Game : MonoBehaviour
         if (GameManager.isVoice && GameManager.type != GameManager.GameState.Menu && maxBalls != 1)
         {
             commentator.One(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 1;
             commentatorAudio.Play();
         }
@@ -3539,7 +3707,7 @@ public class Game : MonoBehaviour
         if (GameManager.isVoice && GameManager.type != GameManager.GameState.Menu && maxBalls != 1)
         {
             commentator.Miss(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 1;
             commentatorAudio.Play();
         }
@@ -3615,7 +3783,7 @@ public class Game : MonoBehaviour
         }
         else
         {
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorAudio.Stop();
         }
         if (GameManager.isVoice || crowdType > Crowds.NoCrowd)
@@ -3666,7 +3834,7 @@ public class Game : MonoBehaviour
     {
         if (crowdType != Crowds.NoCrowd)
         {
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
         }
     }
 
@@ -3674,7 +3842,7 @@ public class Game : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.CheerBig(crowdAudio);
+            crowd.CheerBig(gameManager.crowdAudio);
         }
     }
 
@@ -3682,7 +3850,7 @@ public class Game : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.CheerMed(crowdAudio);
+            crowd.CheerMed(gameManager.crowdAudio);
         }
     }
 
@@ -3690,7 +3858,7 @@ public class Game : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.CrowdOk(crowdAudio);
+            crowd.CrowdOk(gameManager.crowdAudio);
         }
     }
 
@@ -3698,7 +3866,7 @@ public class Game : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.CrowdHohum(crowdAudio);
+            crowd.CrowdHohum(gameManager.crowdAudio);
         }
     }
 
@@ -3706,7 +3874,7 @@ public class Game : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.CrowdCrap(crowdAudio);
+            crowd.CrowdCrap(gameManager.crowdAudio);
         }
     }
 
@@ -3714,7 +3882,7 @@ public class Game : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.Laugh(crowdAudio);
+            crowd.Laugh(gameManager.crowdAudio);
         }
     }
 
@@ -3722,11 +3890,11 @@ public class Game : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.Roll(rollCrowd);
+            crowd.Roll(gameManager.rollCrowd);
         }
         if (!isComputer && crowd.roll.Length >= 1 && crowdType == Crowds.NoCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
         }
     }
 
@@ -3734,7 +3902,7 @@ public class Game : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.Oooh(crowdAudio);
+            crowd.Oooh(gameManager.crowdAudio);
         }
     }
 
@@ -3743,7 +3911,7 @@ public class Game : MonoBehaviour
         if (GameManager.isCrowd && !GameManager.isVoice && GameManager.type != GameManager.GameState.Menu)
         {
             crowd.Laugh(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 3;
             commentatorAudio.Play();
         }
@@ -3825,14 +3993,170 @@ public class Game : MonoBehaviour
             {
                 RandomChargeBall();
             }
-            if (GameManager.pinGameMode != GameManager.PinMode.Spare)
+            if (GameManager.pinGameMode == GameManager.PinMode.Tenpin)
             {
                 pinCounter.Reset();
                 GameObject.FindObjectOfType<PinSetter>().ResetPins();
+                pin1.IronPinChange(false);
+                pin2.IronPinChange(false);
+                pin3.IronPinChange(false);
+                pin4.IronPinChange(false);
+                pin5.IronPinChange(false);
+                pin6.IronPinChange(false);
+                pin7.IronPinChange(false);
+                pin8.IronPinChange(false);
+                pin9.IronPinChange(false);
+                pin10.IronPinChange(false);
             }
-            else
+            else if(GameManager.pinGameMode == GameManager.PinMode.Spare)
             {
                 GameObject.FindObjectOfType<PinSetter>().ResetPinsFall();
+                pin1.IronPinChange(false);
+                pin2.IronPinChange(false);
+                pin3.IronPinChange(false);
+                pin4.IronPinChange(false);
+                pin5.IronPinChange(false);
+                pin6.IronPinChange(false);
+                pin7.IronPinChange(false);
+                pin8.IronPinChange(false);
+                pin9.IronPinChange(false);
+                pin10.IronPinChange(false);
+            }
+            else if (GameManager.pinGameMode == GameManager.PinMode.IronPin)
+            {
+                pinCounter.Reset();
+                GameObject.FindObjectOfType<PinSetter>().ResetPins();
+                randomIronPin = Random.Range(0, 10);
+                if (randomIronPin == 0)
+                {
+                    pin1.IronPinChange(true);
+                    pin2.IronPinChange(false);
+                    pin3.IronPinChange(false);
+                    pin4.IronPinChange(false);
+                    pin5.IronPinChange(false);
+                    pin6.IronPinChange(false);
+                    pin7.IronPinChange(false);
+                    pin8.IronPinChange(false);
+                    pin9.IronPinChange(false);
+                    pin10.IronPinChange(false);
+                }
+                else if (randomIronPin == 1)
+                {
+                    pin1.IronPinChange(false);
+                    pin2.IronPinChange(true);
+                    pin3.IronPinChange(false);
+                    pin4.IronPinChange(false);
+                    pin5.IronPinChange(false);
+                    pin6.IronPinChange(false);
+                    pin7.IronPinChange(false);
+                    pin8.IronPinChange(false);
+                    pin9.IronPinChange(false);
+                    pin10.IronPinChange(false);
+                }
+                else if (randomIronPin == 2)
+                {
+                    pin1.IronPinChange(false);
+                    pin2.IronPinChange(false);
+                    pin3.IronPinChange(true);
+                    pin4.IronPinChange(false);
+                    pin5.IronPinChange(false);
+                    pin6.IronPinChange(false);
+                    pin7.IronPinChange(false);
+                    pin8.IronPinChange(false);
+                    pin9.IronPinChange(false);
+                    pin10.IronPinChange(false);
+                }
+                else if (randomIronPin == 3)
+                {
+                    pin1.IronPinChange(false);
+                    pin2.IronPinChange(false);
+                    pin3.IronPinChange(false);
+                    pin4.IronPinChange(true);
+                    pin5.IronPinChange(false);
+                    pin6.IronPinChange(false);
+                    pin7.IronPinChange(false);
+                    pin8.IronPinChange(false);
+                    pin9.IronPinChange(false);
+                    pin10.IronPinChange(false);
+                }
+                else if (randomIronPin == 4)
+                {
+                    pin1.IronPinChange(false);
+                    pin2.IronPinChange(false);
+                    pin3.IronPinChange(false);
+                    pin4.IronPinChange(false);
+                    pin5.IronPinChange(true);
+                    pin6.IronPinChange(false);
+                    pin7.IronPinChange(false);
+                    pin8.IronPinChange(false);
+                    pin9.IronPinChange(false);
+                    pin10.IronPinChange(false);
+                }
+                else if (randomIronPin == 5)
+                {
+                    pin1.IronPinChange(false);
+                    pin2.IronPinChange(false);
+                    pin3.IronPinChange(false);
+                    pin4.IronPinChange(false);
+                    pin5.IronPinChange(false);
+                    pin6.IronPinChange(true);
+                    pin7.IronPinChange(false);
+                    pin8.IronPinChange(false);
+                    pin9.IronPinChange(false);
+                    pin10.IronPinChange(false);
+                }
+                else if (randomIronPin == 6)
+                {
+                    pin1.IronPinChange(false);
+                    pin2.IronPinChange(false);
+                    pin3.IronPinChange(false);
+                    pin4.IronPinChange(false);
+                    pin5.IronPinChange(false);
+                    pin6.IronPinChange(false);
+                    pin7.IronPinChange(true);
+                    pin8.IronPinChange(false);
+                    pin9.IronPinChange(false);
+                    pin10.IronPinChange(false);
+                }
+                else if (randomIronPin == 7)
+                {
+                    pin1.IronPinChange(false);
+                    pin2.IronPinChange(false);
+                    pin3.IronPinChange(false);
+                    pin4.IronPinChange(false);
+                    pin5.IronPinChange(false);
+                    pin6.IronPinChange(false);
+                    pin7.IronPinChange(false);
+                    pin8.IronPinChange(true);
+                    pin9.IronPinChange(false);
+                    pin10.IronPinChange(false);
+                }
+                else if (randomIronPin == 8)
+                {
+                    pin1.IronPinChange(false);
+                    pin2.IronPinChange(false);
+                    pin3.IronPinChange(false);
+                    pin4.IronPinChange(false);
+                    pin5.IronPinChange(false);
+                    pin6.IronPinChange(false);
+                    pin7.IronPinChange(false);
+                    pin8.IronPinChange(false);
+                    pin9.IronPinChange(true);
+                    pin10.IronPinChange(false);
+                }
+                else if (randomIronPin == 9)
+                {
+                    pin1.IronPinChange(false);
+                    pin2.IronPinChange(false);
+                    pin3.IronPinChange(false);
+                    pin4.IronPinChange(false);
+                    pin5.IronPinChange(false);
+                    pin6.IronPinChange(false);
+                    pin7.IronPinChange(false);
+                    pin8.IronPinChange(false);
+                    pin9.IronPinChange(false);
+                    pin10.IronPinChange(true);
+                }
             }
             throwBall = 0;
             isResetPins = false;
@@ -5138,13 +5462,13 @@ public class Game : MonoBehaviour
             }
             if (GameObject.FindObjectOfType<PinSetter>().isThunder)
             {
-                if (sfx != null && gameManager != null && GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
+                if (gameManager.sfx != null && gameManager != null && GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
                 {
                     PlayClip("thunder");
                 }
-                if (rainPorch != null && gameManager != null && GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
+                if (gameManager.rainPorch != null && gameManager != null && GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
                 {
-                    rainPorch.Play();
+                    gameManager.rainPorch.Play();
                 }
                 thunderAnimation.Play();
                 isRain = false;
@@ -5156,7 +5480,7 @@ public class Game : MonoBehaviour
             }
             if (GameObject.FindObjectOfType<PinSetter>().isThunder && GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
             {
-                rainPorch.Stop();
+                gameManager.rainPorch.Stop();
             }
             isRain = true;
         }
@@ -5166,7 +5490,7 @@ public class Game : MonoBehaviour
     {
         if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
         {
-            sfx.PlayOneShot(Resources.Load<AudioClip>("Sound/" + clipName));
+            gameManager.sfx.PlayOneShot(Resources.Load<AudioClip>("Sound/" + clipName));
         }
     }
 
@@ -5268,7 +5592,7 @@ public class Game : MonoBehaviour
 
     public void EndGame()
     {
-        if (GameManager.pinMode == GameManager.PinMode.Tenpin)
+        if (GameManager.pinMode == GameManager.PinMode.Tenpin || GameManager.pinMode == GameManager.PinMode.IronPin)
         {
             switch (GameManager.chooseAlleys)
             {
@@ -5592,12 +5916,12 @@ public class Game : MonoBehaviour
         }
         VoiceStop();
         CrowdStop();
-        crowdAudio.Stop();
-        rollCrowd.Stop();
+        gameManager.crowdAudio.Stop();
+        gameManager.rollCrowd.Stop();
         winCrowd.Stop();
         fireworksMulti.Stop();
-        sfx.Stop();
-        rainPorch.Stop();
+        gameManager.sfx.Stop();
+        gameManager.rainPorch.Stop();
         SceneManager.LoadScene("Main");
         GameManager.type = GameManager.GameState.Menu;
     }
@@ -5701,7 +6025,7 @@ public class Game : MonoBehaviour
         {
             OpeningStop();
             commentator.PlayGutterball1(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 0;
             commentatorAudio.Play();
         }
@@ -5718,7 +6042,7 @@ public class Game : MonoBehaviour
         {
             OpeningStop();
             commentator.PlayGutterball1(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 0;
             commentatorAudio.Play();
         }
@@ -5735,7 +6059,7 @@ public class Game : MonoBehaviour
         {
             OpeningStop();
             commentator.PlayGutterball2(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 0;
             commentatorAudio.Play();
         }
@@ -5752,7 +6076,7 @@ public class Game : MonoBehaviour
         {
             OpeningStop();
             commentator.PlayGutterball2(commentatorAudio);
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
             commentatorIndex = 0;
             commentatorAudio.Play();
         }
@@ -5811,6 +6135,11 @@ public class Game : MonoBehaviour
     {
         GameManager.pinMode = GameManager.PinMode.Spare;
         playerTurn = 0;
+    }
+
+    public void IronPin()
+    {
+        GameManager.pinMode = GameManager.PinMode.IronPin;
     }
 
     public void PrevAlleys()
@@ -6517,6 +6846,11 @@ public class Game : MonoBehaviour
         PlayerPrefs.SetInt("SaveVoice", (isVoice ? 0 : 1));
     }
 
+    public void SetIntro(bool isIntro)
+    {
+        PlayerPrefs.SetInt("IntroSkip", (isIntro ? 0 : 1));
+    }
+
     public void SetFullscreen(bool isFullscreen)
     {
         Screen.fullScreen = isFullscreen;
@@ -6845,7 +7179,10 @@ public class Game : MonoBehaviour
                 {
                     GameManager.turnBalls4 = 3;
                 }
-                GameManager.turnBallsCPU = 0;
+                if (GameManager.isStartBallsCPU)
+                {
+                    GameManager.turnBallsCPU = 0;
+                }
                 break;
             case GameManager.Alley.Wacky:
                 if (GameManager.startBall <= 0)
@@ -6864,7 +7201,10 @@ public class Game : MonoBehaviour
                 {
                     GameManager.turnBalls4 = 8;
                 }
-                GameManager.turnBallsCPU = 2;
+                if (GameManager.isStartBallsCPU)
+                {
+                    GameManager.turnBallsCPU = 2;
+                }
                 break;
             case GameManager.Alley.Iceberg:
                 if (GameManager.startBall <= 0)
@@ -6883,7 +7223,10 @@ public class Game : MonoBehaviour
                 {
                     GameManager.turnBalls4 = 13;
                 }
-                GameManager.turnBallsCPU = 4;
+                if (GameManager.isStartBallsCPU)
+                {
+                    GameManager.turnBallsCPU = 4;
+                }
                 break;
             case GameManager.Alley.Jungle:
                 if (GameManager.startBall <= 0)
@@ -6902,7 +7245,10 @@ public class Game : MonoBehaviour
                 {
                     GameManager.turnBalls4 = 18;
                 }
-                GameManager.turnBallsCPU = 6;
+                if (GameManager.isStartBallsCPU)
+                {
+                    GameManager.turnBallsCPU = 6;
+                }
                 break;
             case GameManager.Alley.Zen:
                 if (GameManager.startBall <= 0)
@@ -6921,7 +7267,10 @@ public class Game : MonoBehaviour
                 {
                     GameManager.turnBalls4 = 23;
                 }
-                GameManager.turnBallsCPU = 8;
+                if (GameManager.isStartBallsCPU)
+                {
+                    GameManager.turnBallsCPU = 8;
+                }
                 break;
             case GameManager.Alley.Cosmic:
                 if (GameManager.startBall <= 0)
@@ -6940,7 +7289,10 @@ public class Game : MonoBehaviour
                 {
                     GameManager.turnBalls4 = 28;
                 }
-                GameManager.turnBallsCPU = 10;
+                if (GameManager.isStartBallsCPU)
+                {
+                    GameManager.turnBallsCPU = 10;
+                }
                 break;
             case GameManager.Alley.Barnyard:
                 if (GameManager.startBall <= 0)
@@ -6959,7 +7311,10 @@ public class Game : MonoBehaviour
                 {
                     GameManager.turnBalls4 = 33;
                 }
-                GameManager.turnBallsCPU = 12;
+                if (GameManager.isStartBallsCPU)
+                {
+                    GameManager.turnBallsCPU = 12;
+                }
                 break;
             case GameManager.Alley.Mineshaft:
                 if (GameManager.startBall <= 0)
@@ -6978,7 +7333,10 @@ public class Game : MonoBehaviour
                 {
                     GameManager.turnBalls4 = 38;
                 }
-                GameManager.turnBallsCPU = 14;
+                if (GameManager.isStartBallsCPU)
+                {
+                    GameManager.turnBallsCPU = 14;
+                }
                 break;
             case GameManager.Alley.Vegas:
                 if (GameManager.startBall <= 0)
@@ -6997,7 +7355,10 @@ public class Game : MonoBehaviour
                 {
                     GameManager.turnBalls4 = 43;
                 }
-                GameManager.turnBallsCPU = 16;
+                if (GameManager.isStartBallsCPU)
+                {
+                    GameManager.turnBallsCPU = 16;
+                }
                 break;
         }
     }
@@ -7298,7 +7659,7 @@ public class Game : MonoBehaviour
         yield return new WaitForSeconds(Random.Range(0.3f, 3f));
         while (true)
         {
-            GameObject pop = Instantiate(fireworks, new Vector3(Random.Range(-512, 512), Random.Range(-256, 256), 7500), Quaternion.identity) as GameObject;
+            GameObject pop = Instantiate(gameManager.fireworks, new Vector3(Random.Range(-512, 512), Random.Range(-256, 256), 7500), Quaternion.identity) as GameObject;
             var main = pop.GetComponent<ParticleSystem>().main;
             main.startColor = pop.GetComponent<Fireworks>().colorFireworks[Random.Range(0, pop.GetComponent<Fireworks>().colorFireworks.Length)];
             yield return new WaitForSeconds(Random.Range(0.3f, 3f));

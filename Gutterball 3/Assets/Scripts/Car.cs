@@ -48,20 +48,24 @@ public class Car : MonoBehaviour
         {
             isStop = false;
         }
-        if (trafficLights == null || trafficLights != null && !isStop || transform.position.x > paths[randomPath].minStop.x && transform.position.x < paths[randomPath].maxStop.x && isStop || transform.position.z > paths[randomPath].minStop.z && transform.position.z < paths[randomPath].maxStop.z && isStop)
-        {
-            transform.Translate(transform.forward * speed * Time.deltaTime, Space.World);
-            foreach (GameObject wheel in wheels)
-            {
-                wheel.transform.Rotate(new Vector3(speed * 10, 0, 0) * Time.deltaTime);
-            }
-        }
         if (transform.position.x < paths[randomPath].minPos.x || transform.position.x > paths[randomPath].maxPos.x || transform.position.z < paths[randomPath].minPos.z || transform.position.z > paths[randomPath].maxPos.z)
         {
             speed = Random.Range(minSpeed, maxSpeed);
             randomPath = Random.Range(0, paths.Length);
             transform.position = paths[randomPath].pos;
             transform.eulerAngles = new Vector3(0, paths[randomPath].rot, 0);
+        }
+    }
+
+    void FixedUpdate()
+    {
+        if (trafficLights == null || trafficLights != null && !isStop || transform.position.x > paths[randomPath].minStop.x && transform.position.x < paths[randomPath].maxStop.x && isStop || transform.position.z > paths[randomPath].minStop.z && transform.position.z < paths[randomPath].maxStop.z && isStop)
+        {
+            transform.Translate(transform.forward * speed * Time.fixedDeltaTime, Space.World);
+            foreach (GameObject wheel in wheels)
+            {
+                wheel.transform.Rotate(new Vector3(speed * 10, 0, 0) * Time.fixedDeltaTime);
+            }
         }
     }
 }

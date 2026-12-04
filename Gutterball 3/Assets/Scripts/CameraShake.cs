@@ -4,16 +4,8 @@ using UnityEngine;
 
 public class CameraShake : MonoBehaviour
 {
-    private GameManager gameManager;
     private float shakeHit;
 
-    // Use this for initialization
-    void Start()
-    {
-        gameManager = GameObject.FindObjectOfType<GameManager>();
-    }
-
-    // Update is called once per frame
     void Update()
     {
         if (shakeHit > 0)

@@ -17,7 +17,7 @@ public class SeasonsScrollbar : MonoBehaviour
         {
             GetComponent<Scrollbar>().colors = halloweenScrollbar;
         }
-        else if (DateTime.Now.Month == 12)
+        else if (DateTime.Now.Month == 12 && DateTime.Now.Day <= 25)
         {
             GetComponent<Scrollbar>().colors = xmasScrollbar;
         }

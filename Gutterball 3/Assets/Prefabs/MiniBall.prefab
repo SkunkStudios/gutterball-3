@@ -88,6 +88,7 @@ MonoBehaviour:
   meshBall: {fileID: 1534460499475810456}
   poof: {fileID: 2442712707442283624, guid: 5db792011e1a3b8448870494eb68a919, type: 3}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isSplash: 0
 --- !u!75 &1684002076971715570
 ConstantForce:
   m_ObjectHideFlags: 0

@@ -2797,7 +2797,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &54193835
 Transform:
   m_ObjectHideFlags: 0
@@ -2828,6 +2828,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &54193837
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3121,6 +3122,100 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 60052907}
   m_Mesh: {fileID: 4300008, guid: 0053170aa403f354ba416b1fcf4d77b5, type: 3}
+--- !u!1 &60108376
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 60108377}
+  - component: {fileID: 60108378}
+  m_Layer: 9
+  m_Name: Red light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &60108377
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60108376}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.625}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1247775906}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &60108378
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60108376}
+  m_Enabled: 1
+  serializedVersion: 10
+  m_Type: 2
+  m_Shape: 0
+  m_Color: {r: 0.43382353, g: 0.05103806, b: 0.05103806, a: 1}
+  m_Intensity: 6
+  m_Range: 12.5
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 1
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 1
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
 --- !u!1 &60207008
 GameObject:
   m_ObjectHideFlags: 0
@@ -4867,7 +4962,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &102025336
 Transform:
   m_ObjectHideFlags: 0
@@ -4898,6 +4993,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &102025338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5138,7 +5234,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &113508528
 Transform:
   m_ObjectHideFlags: 0
@@ -5169,6 +5265,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &113508530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5192,7 +5289,7 @@ GameObject:
   - component: {fileID: 113913730}
   - component: {fileID: 113913732}
   - component: {fileID: 113913731}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: CFX4 Sparkles
   m_TagString: Particles
   m_Icon: {fileID: 0}
@@ -5206,12 +5303,12 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 113913729}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1621257678}
+  m_Father: {fileID: 1065922365}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!199 &113913731
@@ -10014,7 +10111,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &120740945
 Transform:
   m_ObjectHideFlags: 0
@@ -10045,6 +10142,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &120740947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10389,7 +10487,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &124676156
 Transform:
   m_ObjectHideFlags: 0
@@ -10420,6 +10518,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &124676158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10494,7 +10593,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &131053410
 Transform:
   m_ObjectHideFlags: 0
@@ -10525,6 +10624,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &131053412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14358,7 +14458,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &203571766
 Transform:
   m_ObjectHideFlags: 0
@@ -14389,6 +14489,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &203571768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14821,7 +14922,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &210762481
 Transform:
   m_ObjectHideFlags: 0
@@ -14852,6 +14953,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &210762483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15175,7 +15277,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &213512349
 Transform:
   m_ObjectHideFlags: 0
@@ -15206,6 +15308,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &213512351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16331,7 +16434,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &237078359
 Transform:
   m_ObjectHideFlags: 0
@@ -16362,6 +16465,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &237078361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16436,7 +16540,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &237491827
 Transform:
   m_ObjectHideFlags: 0
@@ -16467,6 +16571,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &237491829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17240,7 +17345,7 @@ GameObject:
   m_Component:
   - component: {fileID: 249391010}
   - component: {fileID: 249391011}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: electric
   m_TagString: Sound
   m_Icon: {fileID: 0}
@@ -17745,7 +17850,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &253941423
 Transform:
   m_ObjectHideFlags: 0
@@ -17776,6 +17881,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &253941425
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18017,7 +18123,7 @@ GameObject:
   m_Component:
   - component: {fileID: 263989652}
   - component: {fileID: 263989653}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18033,7 +18139,7 @@ Transform:
   m_GameObject: {fileID: 263989651}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1.0000002, z: 1.0000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2103688725}
@@ -18358,7 +18464,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &270244636
 Transform:
   m_ObjectHideFlags: 0
@@ -18389,6 +18495,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &270244638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20850,7 +20957,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &315488888
 Transform:
   m_ObjectHideFlags: 0
@@ -20881,6 +20988,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &315488890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21719,7 +21827,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &326808111
 Transform:
   m_ObjectHideFlags: 0
@@ -21750,6 +21858,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &326808113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21824,7 +21933,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &333407656
 Transform:
   m_ObjectHideFlags: 0
@@ -21855,6 +21964,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &333407658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22554,7 +22664,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &342523159
 Transform:
   m_ObjectHideFlags: 0
@@ -22585,6 +22695,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &342523161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22908,7 +23019,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &355695944
 Transform:
   m_ObjectHideFlags: 0
@@ -22939,6 +23050,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &355695946
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29214,7 +29326,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &377521097
 Transform:
   m_ObjectHideFlags: 0
@@ -29245,6 +29357,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &377521099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30123,7 +30236,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &393328178
 Transform:
   m_ObjectHideFlags: 0
@@ -30154,6 +30267,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &393328180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38089,7 +38203,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &454122775
 Transform:
   m_ObjectHideFlags: 0
@@ -38120,6 +38234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &454122777
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39126,7 +39241,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &474958155
 Transform:
   m_ObjectHideFlags: 0
@@ -39157,6 +39272,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &474958157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39231,7 +39347,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &475566339
 Transform:
   m_ObjectHideFlags: 0
@@ -39262,6 +39378,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &475566341
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39911,7 +40028,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &490556415
 Transform:
   m_ObjectHideFlags: 0
@@ -39942,6 +40059,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &490556417
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40554,7 +40672,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &504675318
 Transform:
   m_ObjectHideFlags: 0
@@ -40585,6 +40703,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &504675320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40929,7 +41048,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &507013266
 Transform:
   m_ObjectHideFlags: 0
@@ -40960,6 +41079,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &507013268
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43251,7 +43371,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &552970190
 Transform:
   m_ObjectHideFlags: 0
@@ -43282,6 +43402,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &552970192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43855,7 +43976,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &566309393
 Transform:
   m_ObjectHideFlags: 0
@@ -43886,6 +44007,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &566309395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44438,7 +44560,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &580855894
 Transform:
   m_ObjectHideFlags: 0
@@ -44469,6 +44591,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &580855896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46602,6 +46725,100 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 608534050}
   m_Mesh: {fileID: 4300006, guid: 0053170aa403f354ba416b1fcf4d77b5, type: 3}
+--- !u!1 &608821100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 608821101}
+  - component: {fileID: 608821102}
+  m_Layer: 9
+  m_Name: Red light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &608821101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608821100}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.625}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1457598941}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &608821102
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608821100}
+  m_Enabled: 1
+  serializedVersion: 10
+  m_Type: 2
+  m_Shape: 0
+  m_Color: {r: 0.43382353, g: 0.05103806, b: 0.05103806, a: 1}
+  m_Intensity: 6
+  m_Range: 12.5
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 1
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 1
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
 --- !u!1 &609532309
 GameObject:
   m_ObjectHideFlags: 0
@@ -48159,7 +48376,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &636970317
 Transform:
   m_ObjectHideFlags: 0
@@ -48190,6 +48407,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &636970319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50934,7 +51152,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &689240118
 Transform:
   m_ObjectHideFlags: 0
@@ -50965,6 +51183,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &689240120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51490,7 +51709,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &693084715
 Transform:
   m_ObjectHideFlags: 0
@@ -51521,6 +51740,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &693084717
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51919,7 +52139,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &700516503
 Transform:
   m_ObjectHideFlags: 0
@@ -51950,6 +52170,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &700516505
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52349,7 +52570,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &707803974
 Transform:
   m_ObjectHideFlags: 0
@@ -52380,6 +52601,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &707803976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52641,7 +52863,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &710552992
 Transform:
   m_ObjectHideFlags: 0
@@ -52672,6 +52894,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &710552994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52782,7 +53005,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &712115587
 Transform:
   m_ObjectHideFlags: 0
@@ -52813,6 +53036,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &712115589
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53023,7 +53247,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &715225964
 Transform:
   m_ObjectHideFlags: 0
@@ -53054,6 +53278,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &715225966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53736,7 +53961,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &728748640
 Transform:
   m_ObjectHideFlags: 0
@@ -53767,6 +53992,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &728748642
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54185,7 +54411,7 @@ GameObject:
   m_Component:
   - component: {fileID: 736381918}
   - component: {fileID: 736381919}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54205,7 +54431,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1621257678}
-  m_RootOrder: 3
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!108 &736381919
 Light:
@@ -56609,7 +56835,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &780531778
 Transform:
   m_ObjectHideFlags: 0
@@ -56640,6 +56866,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &780531780
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56960,7 +57187,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &796262290
 Transform:
   m_ObjectHideFlags: 0
@@ -56991,6 +57218,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &796262292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58086,7 +58314,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &825505191
 Transform:
   m_ObjectHideFlags: 0
@@ -58117,6 +58345,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &825505193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64077,7 +64306,7 @@ GameObject:
   - component: {fileID: 858372024}
   - component: {fileID: 858372026}
   - component: {fileID: 858372025}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Smoke
   m_TagString: Particles
   m_Icon: {fileID: 0}
@@ -64091,13 +64320,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 858372023}
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2103688725}
-  m_RootOrder: 2
+  m_Father: {fileID: 1319424041}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!199 &858372025
 ParticleSystemRenderer:
@@ -69743,7 +69972,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &881469349
 Transform:
   m_ObjectHideFlags: 0
@@ -69774,6 +70003,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &881469351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70071,7 +70301,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &884968765
 Transform:
   m_ObjectHideFlags: 0
@@ -70102,6 +70332,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &884968767
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71465,7 +71696,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &902956556
 Transform:
   m_ObjectHideFlags: 0
@@ -71496,6 +71727,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &902956558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71619,8 +71851,8 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 50000, y: 50000, z: 50000}
-  m_Center: {x: 0, y: 0, z: -26250}
+  m_Size: {x: 5000, y: 5000, z: 5000}
+  m_Center: {x: 0, y: 0, z: -3750}
 --- !u!4 &905277935
 Transform:
   m_ObjectHideFlags: 0
@@ -72862,7 +73094,7 @@ GameObject:
   - component: {fileID: 918911907}
   - component: {fileID: 918911909}
   - component: {fileID: 918911908}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Lightning
   m_TagString: Particles
   m_Icon: {fileID: 0}
@@ -78911,7 +79143,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &948803792
 Transform:
   m_ObjectHideFlags: 0
@@ -78942,6 +79174,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &948803794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79120,7 +79353,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &950898292
 Transform:
   m_ObjectHideFlags: 0
@@ -79151,6 +79384,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &950898294
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79256,7 +79490,7 @@ GameObject:
   m_Component:
   - component: {fileID: 955545109}
   - component: {fileID: 955545110}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -79597,7 +79831,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &957458217
 Transform:
   m_ObjectHideFlags: 0
@@ -79628,6 +79862,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &957458219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79923,7 +80158,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &962400657
 Transform:
   m_ObjectHideFlags: 0
@@ -79954,6 +80189,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &962400659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82285,7 +82521,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1003213332
 Transform:
   m_ObjectHideFlags: 0
@@ -82316,6 +82552,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1003213334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85932,7 +86169,7 @@ GameObject:
   - component: {fileID: 1065922365}
   - component: {fileID: 1065922367}
   - component: {fileID: 1065922366}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Flame
   m_TagString: Particles
   m_Icon: {fileID: 0}
@@ -85950,9 +86187,11 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1474632805}
+  - {fileID: 113913730}
   m_Father: {fileID: 1621257678}
-  m_RootOrder: 2
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!199 &1065922366
 ParticleSystemRenderer:
@@ -90839,7 +91078,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1069113302
 Transform:
   m_ObjectHideFlags: 0
@@ -90870,6 +91109,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1069113304
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91976,7 +92216,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1093439064
 Transform:
   m_ObjectHideFlags: 0
@@ -92007,6 +92247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1093439066
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92565,7 +92806,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1105131599
 Transform:
   m_ObjectHideFlags: 0
@@ -92596,6 +92837,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1105131601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92753,7 +92995,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1109926374
 Transform:
   m_ObjectHideFlags: 0
@@ -92784,6 +93026,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1109926376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93141,7 +93384,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1121182769
 Transform:
   m_ObjectHideFlags: 0
@@ -93172,6 +93415,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1121182771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94495,7 +94739,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1159113818
 Transform:
   m_ObjectHideFlags: 0
@@ -94526,6 +94770,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1159113820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95862,7 +96107,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1176887843
 Transform:
   m_ObjectHideFlags: 0
@@ -95893,6 +96138,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1176887845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96403,7 +96649,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1187378780
 Transform:
   m_ObjectHideFlags: 0
@@ -96434,6 +96680,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1187378782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96828,7 +97075,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1198111589
 Transform:
   m_ObjectHideFlags: 0
@@ -96859,6 +97106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1198111591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -97725,7 +97973,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1216204500
 Transform:
   m_ObjectHideFlags: 0
@@ -97756,6 +98004,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1216204502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -98561,7 +98810,7 @@ GameObject:
   - component: {fileID: 1228722992}
   - component: {fileID: 1228722994}
   - component: {fileID: 1228722993}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Spark
   m_TagString: Particles
   m_Icon: {fileID: 0}
@@ -103702,7 +103951,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1232839792
 Transform:
   m_ObjectHideFlags: 0
@@ -103733,6 +103982,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1232839794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104326,7 +104576,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1238155944
 Transform:
   m_ObjectHideFlags: 0
@@ -104357,6 +104607,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1238155946
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104473,6 +104724,104 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1242303305}
   m_Mesh: {fileID: 4300108, guid: f374b23d66187944cbda3da517665ae7, type: 3}
+--- !u!1 &1247775902
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1247775906}
+  - component: {fileID: 1247775905}
+  - component: {fileID: 1247775904}
+  - component: {fileID: 1247775903}
+  m_Layer: 9
+  m_Name: PressButtonExplL
+  m_TagString: Expl
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1247775903
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247775902}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1247775904
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247775902}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: ceab09d90b61aa54caaa9384765d86c0, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1247775905
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247775902}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1247775906
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247775902}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 290, y: 16, z: -3740}
+  m_LocalScale: {x: 32, y: 32, z: 16}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 60108377}
+  m_Father: {fileID: 0}
+  m_RootOrder: 150
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1253255305
 GameObject:
   m_ObjectHideFlags: 0
@@ -104883,8 +105232,8 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 50000, y: 50000, z: 50000}
-  m_Center: {x: 0, y: 0, z: -25000}
+  m_Size: {x: 5000, y: 5000, z: 5000}
+  m_Center: {x: 0, y: 0, z: -2500}
 --- !u!4 &1260062755
 Transform:
   m_ObjectHideFlags: 0
@@ -105392,7 +105741,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1269026769
 Transform:
   m_ObjectHideFlags: 0
@@ -105423,6 +105772,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1269026771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -106634,7 +106984,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1293155321
 Transform:
   m_ObjectHideFlags: 0
@@ -106665,6 +107015,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1293155323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108061,7 +108412,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1314999644
 Transform:
   m_ObjectHideFlags: 0
@@ -108092,6 +108443,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1314999646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108281,7 +108633,7 @@ GameObject:
   - component: {fileID: 1319424041}
   - component: {fileID: 1319424043}
   - component: {fileID: 1319424042}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Flame
   m_TagString: Particles
   m_Icon: {fileID: 0}
@@ -108299,7 +108651,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 858372024}
   m_Father: {fileID: 2103688725}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
@@ -113911,7 +114264,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1335257872
 Transform:
   m_ObjectHideFlags: 0
@@ -113942,6 +114295,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1335257874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114992,7 +115346,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1355469425
 Transform:
   m_ObjectHideFlags: 0
@@ -115023,6 +115377,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1355469427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115246,13 +115601,7 @@ MonoBehaviour:
   gutterAudio: {fileID: 897451773}
   pinAudio: {fileID: 407074187}
   electricAudio: {fileID: 249391011}
-  splashAudio: {fileID: 0}
-  tubSplashs:
-  - {fileID: 8300000, guid: 62ee07105e6e5914286dccbac0301a0d, type: 3}
-  - {fileID: 8300000, guid: a52686ee8326f1642b1c561731ee5b3c, type: 3}
   game: {fileID: 2113552614}
-  hit: {fileID: 1231986192026138, guid: 7211ac4a109d85049bf54415fe96d284, type: 3}
-  splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
   cameraFollow: {fileID: 1618555984}
   roll: {fileID: 905277934}
   replay: {fileID: 1260062754}
@@ -115268,7 +115617,7 @@ MonoBehaviour:
   hyperBall: {fileID: 2103688724}
   lightningBall: {fileID: 1652037686}
   sunParticle: {fileID: 1065922364}
-  bombParticle: {fileID: 0}
+  bombParticle: {fileID: 1228722991}
   forcePulseParticle: {fileID: 1381004574}
   hyperParticle: {fileID: 1319424040}
   lightningParticle: {fileID: 918911906}
@@ -121626,7 +121975,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1384592737
 Transform:
   m_ObjectHideFlags: 0
@@ -121657,6 +122006,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1384592739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122316,7 +122666,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1396372021
 Transform:
   m_ObjectHideFlags: 0
@@ -122347,6 +122697,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1396372023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124704,7 +125055,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1438578491
 Transform:
   m_ObjectHideFlags: 0
@@ -124735,6 +125086,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1438578493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125480,6 +125832,104 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1456968811}
   m_Mesh: {fileID: 4300012, guid: 0053170aa403f354ba416b1fcf4d77b5, type: 3}
+--- !u!1 &1457598937
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1457598941}
+  - component: {fileID: 1457598940}
+  - component: {fileID: 1457598939}
+  - component: {fileID: 1457598938}
+  m_Layer: 9
+  m_Name: PressButtonExplR
+  m_TagString: Expl
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1457598938
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457598937}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1457598939
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457598937}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: ceab09d90b61aa54caaa9384765d86c0, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1457598940
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457598937}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1457598941
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457598937}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -290, y: 16, z: -3740}
+  m_LocalScale: {x: 32, y: 32, z: 16}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 608821101}
+  m_Father: {fileID: 0}
+  m_RootOrder: 151
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1458289604
 GameObject:
   m_ObjectHideFlags: 0
@@ -126186,7 +126636,7 @@ GameObject:
   - component: {fileID: 1474632805}
   - component: {fileID: 1474632807}
   - component: {fileID: 1474632806}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: CFX4 Fire
   m_TagString: Particles
   m_Icon: {fileID: 0}
@@ -126200,12 +126650,12 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1474632804}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1621257678}
+  m_Father: {fileID: 1065922365}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!199 &1474632806
@@ -131597,7 +132047,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1493646821
 Transform:
   m_ObjectHideFlags: 0
@@ -131628,6 +132078,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1493646823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131702,7 +132153,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1494599662
 Transform:
   m_ObjectHideFlags: 0
@@ -131733,6 +132184,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1494599664
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132057,7 +132509,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1499587980
 Transform:
   m_ObjectHideFlags: 0
@@ -132088,6 +132540,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1499587982
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132833,7 +133286,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1521957462
 Transform:
   m_ObjectHideFlags: 0
@@ -132864,6 +133317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1521957464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134480,7 +134934,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1576790108
 Transform:
   m_ObjectHideFlags: 0
@@ -134511,6 +134965,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1576790110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135462,7 +135917,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1593090452
 Transform:
   m_ObjectHideFlags: 0
@@ -135493,6 +135948,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1593090454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135770,7 +136226,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1596944052
 Transform:
   m_ObjectHideFlags: 0
@@ -135801,6 +136257,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1596944054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137155,7 +137612,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1618058445
 Transform:
   m_ObjectHideFlags: 0
@@ -137186,6 +137643,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1618058447
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137311,7 +137769,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1618592995
 Transform:
   m_ObjectHideFlags: 0
@@ -137342,6 +137800,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1618592997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137670,8 +138129,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1474632805}
-  - {fileID: 113913730}
   - {fileID: 1065922365}
   - {fileID: 736381918}
   m_Father: {fileID: 1356292093}
@@ -138266,7 +138723,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1634720745
 Transform:
   m_ObjectHideFlags: 0
@@ -138297,6 +138754,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1634720747
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138738,7 +139196,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1643976109}
   - component: {fileID: 1643976110}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: powerball_fuseAttach
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -139270,7 +139728,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1652037687}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: LightningBall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -141183,7 +141641,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1679706480
 Transform:
   m_ObjectHideFlags: 0
@@ -141214,6 +141672,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1679706482
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143096,7 +143555,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1715066674
 Transform:
   m_ObjectHideFlags: 0
@@ -143127,6 +143586,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1715066676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143450,7 +143910,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1726797668
 Transform:
   m_ObjectHideFlags: 0
@@ -143481,6 +143941,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1726797670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143670,7 +144131,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1729837903
 Transform:
   m_ObjectHideFlags: 0
@@ -143701,6 +144162,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1729837905
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146052,7 +146514,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1775269554
 Transform:
   m_ObjectHideFlags: 0
@@ -146083,6 +146545,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1775269556
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146535,7 +146998,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1784485163
 Transform:
   m_ObjectHideFlags: 0
@@ -146566,6 +147029,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1784485165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146723,7 +147187,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1788265591
 Transform:
   m_ObjectHideFlags: 0
@@ -146754,6 +147218,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1788265593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147211,7 +147676,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1802346595
 Transform:
   m_ObjectHideFlags: 0
@@ -147242,6 +147707,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1802346597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148856,7 +149322,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1837472851
 Transform:
   m_ObjectHideFlags: 0
@@ -148887,6 +149353,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1837472853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154316,7 +154783,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1851192266
 Transform:
   m_ObjectHideFlags: 0
@@ -154347,6 +154814,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1851192268
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154764,7 +155232,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1855431428
 Transform:
   m_ObjectHideFlags: 0
@@ -154795,6 +155263,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1855431430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155484,7 +155953,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1867442579
 Transform:
   m_ObjectHideFlags: 0
@@ -155515,6 +155984,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1867442581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157733,7 +158203,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1903372646
 Transform:
   m_ObjectHideFlags: 0
@@ -157764,6 +158234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1903372648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159236,7 +159707,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1921878626
 Transform:
   m_ObjectHideFlags: 0
@@ -159267,6 +159738,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1921878628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159424,7 +159896,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1929510612
 Transform:
   m_ObjectHideFlags: 0
@@ -159455,6 +159927,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1929510614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159856,7 +160329,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1943277184
 Transform:
   m_ObjectHideFlags: 0
@@ -159887,6 +160360,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1943277186
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162387,7 +162861,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &1994502927
 Transform:
   m_ObjectHideFlags: 0
@@ -162418,6 +162892,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &1994502929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162753,7 +163228,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &2006106646
 Transform:
   m_ObjectHideFlags: 0
@@ -162784,6 +163259,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &2006106648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164251,7 +164727,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &2035655278
 Transform:
   m_ObjectHideFlags: 0
@@ -164282,6 +164758,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &2035655280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164395,7 +164872,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &2036835974
 Transform:
   m_ObjectHideFlags: 0
@@ -164426,6 +164903,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &2036835976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165201,7 +165679,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2054041226}
   - component: {fileID: 2054041227}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -167352,7 +167830,6 @@ Transform:
   m_Children:
   - {fileID: 1319424041}
   - {fileID: 263989652}
-  - {fileID: 858372024}
   m_Father: {fileID: 1356292093}
   m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -167981,11 +168458,8 @@ MonoBehaviour:
   throwBall: 0
   isPin: 0
   pinCounter: {fileID: 1895993964}
-  crowdAudio: {fileID: 0}
-  rollCrowd: {fileID: 0}
   winCrowd: {fileID: 869334828}
   fireworksMulti: {fileID: 411369765}
-  sfx: {fileID: 0}
   cameraFollow: {fileID: 1618555984}
   isReplay: 0
   isReplayRecord: 0
@@ -168015,12 +168489,6 @@ MonoBehaviour:
   unlockedText: {fileID: 1812132003}
   unlockedBallEarn: {fileID: 1481865796}
   pins: []
-  bowling1: {fileID: 8300000, guid: 3b2602c4f9c2b054f811b1efeb7fb591, type: 3}
-  bowling2: {fileID: 8300000, guid: e5cf871c8b851b641b79399d1feae344, type: 3}
-  bowling4: {fileID: 8300000, guid: 8f2807b3205afa9438e8f3fd3fd74ca4, type: 3}
-  bowling6: {fileID: 8300000, guid: f80e7c0191adecb47a989b02eecbaade, type: 3}
-  bowling10: {fileID: 8300000, guid: b5363e041644ae3408b33f67d8666949, type: 3}
-  fireworks: {fileID: 1965914175575490, guid: 28de90910f3148046885e5da9d9ac94f, type: 3}
   moneyText: {fileID: 2132060431}
   bombBallText: {fileID: 1379678623}
   cloneBallText: {fileID: 1846626378}
@@ -168038,31 +168506,6 @@ MonoBehaviour:
   hyperBallButton: {fileID: 1614086083}
   lightningBallButton: {fileID: 404628878}
   cloneBallTimesText: {fileID: 2100642874}
-  exploreClips:
-  - {fileID: 8300000, guid: 10878b84969efbd40ac5afffbd81031c, type: 3}
-  - {fileID: 8300000, guid: 71df6e10f690c8748b2e660be412d1e7, type: 3}
-  - {fileID: 8300000, guid: b163b4fcc43c8114f8f9ce9fc1fe4e0b, type: 3}
-  - {fileID: 8300000, guid: e782ca90b15c0ae4f800fca4f68e825e, type: 3}
-  - {fileID: 8300000, guid: 2c0b5c7e75e700d4f80e5a161ea33f51, type: 3}
-  - {fileID: 8300000, guid: e6de6d0e6a8b294468d14867f8d85c62, type: 3}
-  - {fileID: 8300000, guid: 5d6320393dbd15a4c8f4a70a2dbcd71e, type: 3}
-  - {fileID: 8300000, guid: af85d37bcf6b6f349ae0bd3d4b675114, type: 3}
-  - {fileID: 8300000, guid: cd5a4b6637f6c2e4fa4f1c6bda7b7e39, type: 3}
-  - {fileID: 8300000, guid: 40eb9e83749a27f49a3b1e81cfc32b7a, type: 3}
-  - {fileID: 8300000, guid: 7d2b82145c4f1894fa94b575e5c3c667, type: 3}
-  - {fileID: 8300000, guid: 03ed6ad63a725674a80cd0268b118ac2, type: 3}
-  explores:
-  - {fileID: 1341651171278120, guid: 54a292f74b21fd645901e6b6bdcab2ea, type: 3}
-  - {fileID: 1341651171278120, guid: 9cba28d4c221d314380bd54c31244837, type: 3}
-  - {fileID: 1341651171278120, guid: b153b1921eb90534aa5aa1bab9fbe2c9, type: 3}
-  - {fileID: 1341651171278120, guid: ddb7a6fd4c5e1924082ed6ad1a2923fe, type: 3}
-  - {fileID: 1341651171278120, guid: 7b4e09cccce744e4e912bbd237e9c238, type: 3}
-  bigExplores:
-  - {fileID: 1341651171278120, guid: 6becfc6be44296d4398e280d9a8cdd9b, type: 3}
-  - {fileID: 1341651171278120, guid: db90a59830cc40d4c85a43b0cc435a24, type: 3}
-  - {fileID: 1341651171278120, guid: 24a4c3e28aad57141a8b9436bd930869, type: 3}
-  - {fileID: 1341651171278120, guid: cddf82446a2c97c428faae226fb6a082, type: 3}
-  - {fileID: 1341651171278120, guid: 62c217ce9deec804dbb5a4e63f95dd43, type: 3}
 --- !u!1 &2113962109
 GameObject:
   m_ObjectHideFlags: 0
@@ -168725,7 +169168,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!4 &2134139624
 Transform:
   m_ObjectHideFlags: 0
@@ -168756,6 +169199,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 2113552614}
   splash: {fileID: 1729249570546098, guid: 99cdbbeabbb39b74ab6e3ca1ebc01e8e, type: 3}
+  isFall: 0
 --- !u!114 &2134139626
 MonoBehaviour:
   m_ObjectHideFlags: 0

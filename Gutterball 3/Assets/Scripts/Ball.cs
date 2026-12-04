@@ -12,11 +12,7 @@ public class Ball : MonoBehaviour
     public AudioSource gutterAudio;
     public AudioSource pinAudio;
     public AudioSource electricAudio;
-    public AudioSource splashAudio;
-    public AudioClip[] tubSplashs;
     public Game game;
-    public GameObject hit;
-    public GameObject splash;
     public CameraFollow cameraFollow;
     public BoxCollider roll;
     public BoxCollider replay;
@@ -74,7 +70,6 @@ public class Ball : MonoBehaviour
 
     void Awake()
     {
-        splashAudio = GameObject.Find("Splash").GetComponent<AudioSource>();
         rigidBody = GetComponent<Rigidbody>();
         force = GetComponent<ConstantForce>();
     }
@@ -434,7 +429,7 @@ public class Ball : MonoBehaviour
             game.cloneBallTimesText.SetActive(false);
             if (GameManager.isParticle)
             {
-                Instantiate(hit, collision.contacts[0].point, Quaternion.identity);
+                Instantiate(GameObject.FindObjectOfType<GameManager>().hit, collision.contacts[0].point, Quaternion.identity);
             }
             foreach (Pin pin in GameObject.FindObjectsOfType<Pin>())
             {
@@ -445,15 +440,15 @@ public class Ball : MonoBehaviour
                 colliders = Physics.OverlapSphere(transform.position, 160);
                 if (GameManager.isParticle)
                 {
-                    Instantiate(game.explores[Random.Range(0, game.explores.Length)], transform.position, Quaternion.identity);
+                    Instantiate(GameObject.FindObjectOfType<GameManager>().explores[Random.Range(0, GameObject.FindObjectOfType<GameManager>().explores.Length)], transform.position, Quaternion.identity);
                     if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
                     {
-                        splashAudio.PlayOneShot(game.exploreClips[Random.Range(0, game.exploreClips.Length)]);
+                        GameObject.FindObjectOfType<GameManager>().splashAudio.PlayOneShot(GameObject.FindObjectOfType<GameManager>().exploreClips[Random.Range(0, GameObject.FindObjectOfType<GameManager>().exploreClips.Length)]);
                     }
                 }
                 if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
                 {
-                    game.rollCrowd.Stop();
+                    GameObject.FindObjectOfType<GameManager>().rollCrowd.Stop();
                 }
                 GameObject.FindObjectOfType<CameraShake>().Shake(20);
                 foreach (Collider hit in colliders)
@@ -520,30 +515,29 @@ public class Ball : MonoBehaviour
             }
             if (PinCounter.pinCount == 1 || collision.gameObject.GetComponent<Pin>().isHitOne)
             {
-                GameObject.FindObjectOfType<CameraShake>().Shake(1);
-                pinAudio.clip = game.bowling1;
+                pinAudio.clip = GameObject.FindObjectOfType<GameManager>().bowling1;
             }
             else if (PinCounter.pinCount == 2 && !collision.gameObject.GetComponent<Pin>().isHitOne || PinCounter.pinCount == 3 && !collision.gameObject.GetComponent<Pin>().isHitOne)
             {
-                GameObject.FindObjectOfType<CameraShake>().Shake(2);
-                pinAudio.clip = game.bowling2;
+                pinAudio.clip = GameObject.FindObjectOfType<GameManager>().bowling2;
             }
             else if (PinCounter.pinCount == 4 && !collision.gameObject.GetComponent<Pin>().isHitOne || PinCounter.pinCount == 5 && !collision.gameObject.GetComponent<Pin>().isHitOne)
             {
-                GameObject.FindObjectOfType<CameraShake>().Shake(4);
-                pinAudio.clip = game.bowling4;
+                pinAudio.clip = GameObject.FindObjectOfType<GameManager>().bowling4;
             }
             else if (PinCounter.pinCount == 6 && !collision.gameObject.GetComponent<Pin>().isHitOne || PinCounter.pinCount == 7 && !collision.gameObject.GetComponent<Pin>().isHitOne || PinCounter.pinCount == 8 && !collision.gameObject.GetComponent<Pin>().isHitOne)
             {
-                GameObject.FindObjectOfType<CameraShake>().Shake(10);
-                pinAudio.clip = game.bowling10;
+                pinAudio.clip = GameObject.FindObjectOfType<GameManager>().bowling10;
             }
             else if (PinCounter.pinCount == 9 && !collision.gameObject.GetComponent<Pin>().isHitOne || PinCounter.pinCount == 10 && !collision.gameObject.GetComponent<Pin>().isHitOne)
             {
-                GameObject.FindObjectOfType<CameraShake>().Shake(6);
-                pinAudio.clip = game.bowling6;
+                pinAudio.clip = GameObject.FindObjectOfType<GameManager>().bowling6;
             }
             pinAudio.Play();
+            if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu && collision.gameObject.GetComponent<Pin>().isIronPinHit)
+            {
+                GameObject.FindObjectOfType<GameManager>().splashAudio.PlayOneShot(GameObject.FindObjectOfType<GameManager>().ironPinHits[Random.Range(0, GameObject.FindObjectOfType<GameManager>().ironPinHits.Length)]);
+            }
             if (GameObject.FindObjectOfType<PinSetter>().isGravity)
             {
                 force.force = new Vector3(0, 0, 0);
@@ -595,25 +589,9 @@ public class Ball : MonoBehaviour
                     }
                 }
             }
-            if (PinCounter.pinCount == 1 || collision.gameObject.GetComponent<Pin>().isHitOne)
+            if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu && collision.gameObject.GetComponent<Pin>().isIronPinHit)
             {
-                GameObject.FindObjectOfType<CameraShake>().Shake(1);
-            }
-            else if (PinCounter.pinCount == 2 && !collision.gameObject.GetComponent<Pin>().isHitOne || PinCounter.pinCount == 3 && !collision.gameObject.GetComponent<Pin>().isHitOne)
-            {
-                GameObject.FindObjectOfType<CameraShake>().Shake(2);
-            }
-            else if (PinCounter.pinCount == 4 && !collision.gameObject.GetComponent<Pin>().isHitOne || PinCounter.pinCount == 5 && !collision.gameObject.GetComponent<Pin>().isHitOne)
-            {
-                GameObject.FindObjectOfType<CameraShake>().Shake(4);
-            }
-            else if (PinCounter.pinCount == 6 && !collision.gameObject.GetComponent<Pin>().isHitOne || PinCounter.pinCount == 7 && !collision.gameObject.GetComponent<Pin>().isHitOne || PinCounter.pinCount == 8 && !collision.gameObject.GetComponent<Pin>().isHitOne)
-            {
-                GameObject.FindObjectOfType<CameraShake>().Shake(10);
-            }
-            else if (PinCounter.pinCount == 9 && !collision.gameObject.GetComponent<Pin>().isHitOne || PinCounter.pinCount == 10 && !collision.gameObject.GetComponent<Pin>().isHitOne)
-            {
-                GameObject.FindObjectOfType<CameraShake>().Shake(6);
+                GameObject.FindObjectOfType<GameManager>().splashAudio.PlayOneShot(GameObject.FindObjectOfType<GameManager>().ironPinHits[Random.Range(0, GameObject.FindObjectOfType<GameManager>().ironPinHits.Length)]);
             }
             game.PinTimeA(6);
         }
@@ -638,7 +616,7 @@ public class Ball : MonoBehaviour
                 }
                 if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
                 {
-                    game.rollCrowd.Stop();
+                    GameObject.FindObjectOfType<GameManager>().rollCrowd.Stop();
                 }
                 controlArrow.SetActive(false);
                 game.cloneBallTimesText.SetActive(false);
@@ -681,11 +659,11 @@ public class Ball : MonoBehaviour
         {
             if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
             {
-                splashAudio.PlayOneShot(tubSplashs[Random.Range(0, tubSplashs.Length)]);
+                GameObject.FindObjectOfType<GameManager>().splashAudio.PlayOneShot(GameObject.FindObjectOfType<GameManager>().tubSplashs[Random.Range(0, GameObject.FindObjectOfType<GameManager>().tubSplashs.Length)]);
             }
             if (GameManager.isParticle)
             {
-                Instantiate(splash, splashPosition, Quaternion.identity);
+                Instantiate(GameObject.FindObjectOfType<GameManager>().splash, splashPosition, Quaternion.identity);
             }
             isSplash = false;
         }
@@ -699,7 +677,7 @@ public class Ball : MonoBehaviour
             gutterAudio.Stop();
             if (!game.isComputer && game.gutterAnimation == 0 && GameManager.type != GameManager.GameState.Menu)
             {
-                game.rollCrowd.Stop();
+                GameObject.FindObjectOfType<GameManager>().rollCrowd.Stop();
             }
             controlArrow.SetActive(false);
             game.cloneBallTimesText.SetActive(false);
@@ -758,7 +736,7 @@ public class Ball : MonoBehaviour
             if (game.gutterAnimation == 0)
             {
                 gutterAudio.Play();
-                game.rollCrowd.Stop();
+                GameObject.FindObjectOfType<GameManager>().rollCrowd.Stop();
                 isGutter = true;
                 game.gutterAnimation = 1;
                 game.isPin = true;
@@ -832,15 +810,15 @@ public class Ball : MonoBehaviour
             colliders = Physics.OverlapSphere(transform.position, 160);
             if (GameManager.isParticle)
             {
-                Instantiate(game.explores[Random.Range(0, game.explores.Length)], transform.position, Quaternion.identity);
+                Instantiate(GameObject.FindObjectOfType<GameManager>().explores[Random.Range(0, GameObject.FindObjectOfType<GameManager>().explores.Length)], transform.position, Quaternion.identity);
                 if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
                 {
-                    splashAudio.PlayOneShot(game.exploreClips[Random.Range(0, game.exploreClips.Length)]);
+                    GameObject.FindObjectOfType<GameManager>().splashAudio.PlayOneShot(GameObject.FindObjectOfType<GameManager>().exploreClips[Random.Range(0, GameObject.FindObjectOfType<GameManager>().exploreClips.Length)]);
                 }
             }
             if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
             {
-                game.rollCrowd.Stop();
+                GameObject.FindObjectOfType<GameManager>().rollCrowd.Stop();
             }
             GameObject.FindObjectOfType<CameraShake>().Shake(20);
             foreach (Collider hit in colliders)

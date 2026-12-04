@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
 {
     public enum Difficulty { Easy, Normal, Hard, Extreme }
     public static Difficulty difficulty;
-    public enum PinMode { Tenpin, Spare }
+    public enum PinMode { Tenpin, Spare, IronPin }
     public static PinMode pinMode;
     public static PinMode pinGameMode;
     public enum Alley { Retro, Zen, Jungle, Iceberg, Wacky, Vegas, Mineshaft, Barnyard, Cosmic }
@@ -49,6 +49,7 @@ public class GameManager : MonoBehaviour
     public static int turnBalls3 = 0;
     public static int turnBalls4 = 0;
     public static int turnBallsCPU = 0;
+    public static bool isStartBallsCPU = true;
     public static int turnNameIndex1 = 0;
     public static int turnNameIndex2 = 1;
     public static int turnNameIndex3 = 2;
@@ -58,6 +59,24 @@ public class GameManager : MonoBehaviour
     public static int unlockBallEarn;
     public static int unlockBallScore;
     public static int unlockBallSpare;
+    public AudioSource crowdAudio;
+    public AudioSource rollCrowd;
+    public AudioSource sfx;
+    public AudioSource rainPorch;
+    public AudioSource splashAudio;
+    public AudioClip[] tubSplashs;
+    public AudioClip[] ironPinHits;
+    public GameObject hit;
+    public GameObject splash;
+    public AudioClip bowling1;
+    public AudioClip bowling2;
+    public AudioClip bowling4;
+    public AudioClip bowling6;
+    public AudioClip bowling10;
+    public GameObject fireworks;
+    public AudioClip[] exploreClips;
+    public GameObject[] explores;
+    public GameObject[] bigExplores;
     public List<PlayerObj> bowler = new List<PlayerObj>();
     public List<ScoreBowler> r_hs = new List<ScoreBowler>();
     public List<ScoreBowler> w_hs = new List<ScoreBowler>();
@@ -126,6 +145,10 @@ public class GameManager : MonoBehaviour
         isWeather = (PlayerPrefs.GetInt("SaveWeather") == 0);
         isShake = (PlayerPrefs.GetInt("SaveShake") == 0);
         qualityIndex = PlayerPrefs.GetInt("SaveQuality", QualitySettings.GetQualityLevel());
+        if (PlayerPrefs.GetInt("SaveResolution", resolutions.Length - 1) >= resolutions.Length)
+        {
+            PlayerPrefs.SetInt("SaveResolution", resolutions.Length - 1);
+        }
         resolutionIndex = PlayerPrefs.GetInt("SaveResolution", resolutions.Length - 1);
         unlockBallEarn = PlayerPrefs.GetInt("SaveBallEarn", 4);
         unlockBallScore = PlayerPrefs.GetInt("SaveBallScore", 45);

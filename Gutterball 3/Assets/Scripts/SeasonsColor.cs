@@ -13,7 +13,7 @@ public class SeasonsColor : MonoBehaviour
 
     void Awake()
     {
-        if (DateTime.Now.Month == 10 && isHalloweenXmas || DateTime.Now.Month == 12 && isHalloweenXmas)
+        if (DateTime.Now.Month == 10 && isHalloweenXmas || DateTime.Now.Month == 12 && DateTime.Now.Day <= 25 && isHalloweenXmas)
         {
             GetComponent<Renderer>().materials[rendererIndex].color = halloweenXmasColor;
         }

@@ -33,11 +33,8 @@ public class GameHundredPin : MonoBehaviour
     public int throwBall = 0;
     public bool isPin = false;
     public HundredPinCounter pinCounter;
-    public AudioSource crowdAudio;
-    public AudioSource rollCrowd;
     public AudioSource winCrowd;
     public AudioSource fireworksMulti;
-    public AudioSource sfx;
     public CameraFollowHundredPin cameraFollow;
     public bool isReplay;
     public bool isReplayRecord = false;
@@ -60,12 +57,6 @@ public class GameHundredPin : MonoBehaviour
     public GameObject unlockedText;
     public GameObject unlockedBallEarn;
     public GameObject[] pins;
-    public AudioClip bowling1;
-    public AudioClip bowling2;
-    public AudioClip bowling4;
-    public AudioClip bowling6;
-    public AudioClip bowling10;
-    public GameObject fireworks;
     public Text moneyText;
     public Text bombBallText;
     public Text cloneBallText;
@@ -83,9 +74,6 @@ public class GameHundredPin : MonoBehaviour
     public Button hyperBallButton;
     public Button lightningBallButton;
     public GameObject cloneBallTimesText;
-    public AudioClip[] exploreClips;
-    public GameObject[] explores;
-    public GameObject[] bigExplores;
 
     private AudioSource music;
     private GameObject[] sounds;
@@ -113,10 +101,7 @@ public class GameHundredPin : MonoBehaviour
     {
         pinCounter.Reset();
         music = GameObject.FindGameObjectWithTag("Music").GetComponent<AudioSource>();
-        crowdAudio = GameObject.Find("Crowd").GetComponent<AudioSource>();
-        rollCrowd = GameObject.Find("RollingCrowd").GetComponent<AudioSource>();
         winCrowd = GameObject.Find("WinCrowd").GetComponent<AudioSource>();
-        sfx = GameObject.Find("SFXSource").GetComponent<AudioSource>();
         gameManager = GameObject.FindObjectOfType<GameManager>();
         gameManager.SavePrefs();
         for (int customBalls = 0; customBalls < gameManager.chooseBalls.Length; customBalls++)
@@ -377,18 +362,21 @@ public class GameHundredPin : MonoBehaviour
 
     public void PinTimeA(float time)
     {
-        if (time != 0)
+        if (GameManager.type != GameManager.GameState.EndGame)
         {
-            maxTimer = timer + time;
-        }
-        isWaitPin = true;
-        if (b != null)
-        {
-            StopCoroutine(b);
-        }
-        if (GameManager.type == GameManager.GameState.Replay)
-        {
-            GameManager.type = GameManager.GameState.Game;
+            if (time != 0)
+            {
+                maxTimer = timer + time;
+            }
+            isWaitPin = true;
+            if (b != null)
+            {
+                StopCoroutine(b);
+            }
+            if (GameManager.type == GameManager.GameState.Replay)
+            {
+                GameManager.type = GameManager.GameState.Game;
+            }
         }
     }
 
@@ -521,7 +509,7 @@ public class GameHundredPin : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.CheerBig(crowdAudio);
+            crowd.CheerBig(gameManager.crowdAudio);
         }
     }
 
@@ -529,7 +517,7 @@ public class GameHundredPin : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.CheerMed(crowdAudio);
+            crowd.CheerMed(gameManager.crowdAudio);
         }
     }
 
@@ -537,7 +525,7 @@ public class GameHundredPin : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.CrowdOk(crowdAudio);
+            crowd.CrowdOk(gameManager.crowdAudio);
         }
     }
 
@@ -545,7 +533,7 @@ public class GameHundredPin : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.CrowdHohum(crowdAudio);
+            crowd.CrowdHohum(gameManager.crowdAudio);
         }
     }
 
@@ -553,7 +541,7 @@ public class GameHundredPin : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.CrowdCrap(crowdAudio);
+            crowd.CrowdCrap(gameManager.crowdAudio);
         }
     }
 
@@ -561,7 +549,7 @@ public class GameHundredPin : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.Laugh(crowdAudio);
+            crowd.Laugh(gameManager.crowdAudio);
         }
     }
 
@@ -569,11 +557,11 @@ public class GameHundredPin : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.Roll(rollCrowd);
+            crowd.Roll(gameManager.rollCrowd);
         }
         if (crowd.roll.Length >= 1 && GameManager.type != GameManager.GameState.Menu)
         {
-            crowdAudio.Stop();
+            gameManager.crowdAudio.Stop();
         }
     }
 
@@ -581,7 +569,7 @@ public class GameHundredPin : MonoBehaviour
     {
         if (GameManager.isCrowd && GameManager.type != GameManager.GameState.Menu)
         {
-            crowd.Oooh(crowdAudio);
+            crowd.Oooh(gameManager.crowdAudio);
         }
     }
 
@@ -781,7 +769,7 @@ public class GameHundredPin : MonoBehaviour
     {
         if (GameManager.isSound && GameManager.type != GameManager.GameState.Menu)
         {
-            sfx.PlayOneShot(Resources.Load<AudioClip>("Sound/" + clipName));
+            gameManager.sfx.PlayOneShot(Resources.Load<AudioClip>("Sound/" + clipName));
         }
     }
 
@@ -820,43 +808,20 @@ public class GameHundredPin : MonoBehaviour
 
     public void EndGame()
     {
-        crowdAudio.Stop();
-        rollCrowd.Stop();
+        gameManager.crowdAudio.Stop();
+        gameManager.rollCrowd.Stop();
         winCrowd.Stop();
         fireworksMulti.Stop();
-        sfx.Stop();
-        SceneManager.LoadScene("Main");
-        GameManager.type = GameManager.GameState.Menu;
-    }
-
-    void AddBowlerScore(List<ScoreBowler> bowlerList, ScoreBowler element, string filename)
-    {
-        for (int i = 0; i < bowlerList.Count; i++)
+        gameManager.sfx.Stop();
+        if (score >= 3000)
         {
-            if (i > bowlerList.Count || element.playerScore > bowlerList[i].playerScore)
-            {
-                bowlerList.Insert(i, element);
-
-                FileData.SaveToSAV<ScoreBowler>(bowlerList, filename);
-
-                if (onHighscoreListChanged != null)
-                {
-                    onHighscoreListChanged.Invoke(bowlerList);
-                }
-
-                break;
-            }
+            AudioStop();
+            SceneManager.LoadScene("Ending");
         }
-        if (bowlerList.Count == 0 || bowlerList.Count >= 1 && element.playerScore <= bowlerList[bowlerList.Count - 1].playerScore)
+        else
         {
-            bowlerList.Add(element);
-
-            FileData.SaveToSAV<ScoreBowler>(bowlerList, filename);
-
-            if (onHighscoreListChanged != null)
-            {
-                onHighscoreListChanged.Invoke(bowlerList);
-            }
+            SceneManager.LoadScene("Main");
+            GameManager.type = GameManager.GameState.Menu;
         }
     }
 
@@ -1158,7 +1123,7 @@ public class GameHundredPin : MonoBehaviour
         yield return new WaitForSeconds(Random.Range(0.3f, 3f));
         while (true)
         {
-            GameObject pop = Instantiate(fireworks, new Vector3(Random.Range(-512, 512), Random.Range(-256, 256), 7500), Quaternion.identity) as GameObject;
+            GameObject pop = Instantiate(gameManager.fireworks, new Vector3(Random.Range(-512, 512), Random.Range(-256, 256), 7500), Quaternion.identity) as GameObject;
             var main = pop.GetComponent<ParticleSystem>().main;
             main.startColor = pop.GetComponent<Fireworks>().colorFireworks[Random.Range(0, pop.GetComponent<Fireworks>().colorFireworks.Length)];
             yield return new WaitForSeconds(Random.Range(0.3f, 3f));

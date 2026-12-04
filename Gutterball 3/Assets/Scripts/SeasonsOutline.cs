@@ -17,7 +17,7 @@ public class SeasonsOutline : MonoBehaviour
         {
             GetComponent<Outline>().effectColor = halloweenColor;
         }
-        else if (DateTime.Now.Month == 12)
+        else if (DateTime.Now.Month == 12 && DateTime.Now.Day <= 25)
         {
             GetComponent<Outline>().effectColor = xmasColor;
         }

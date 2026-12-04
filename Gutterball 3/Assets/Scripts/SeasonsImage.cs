@@ -17,7 +17,7 @@ public class SeasonsImage : MonoBehaviour
         {
             GetComponent<Image>().sprite = halloweenSprite;
         }
-        else if (DateTime.Now.Month == 12)
+        else if (DateTime.Now.Month == 12 && DateTime.Now.Day <= 25)
         {
             GetComponent<Image>().sprite = xmasSprite;
         }

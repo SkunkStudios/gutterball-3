@@ -12,6 +12,10 @@ public class Pin : MonoBehaviour
     public GameObject splash;
     public float distToRaise = 40f;
     public bool isHitOne;
+    [HideInInspector]
+    public bool isIronPinHit;
+    public GameObject normalPin;
+    public GameObject ironPin;
 
     private PinType type;
     private Ball ball;
@@ -19,7 +23,8 @@ public class Pin : MonoBehaviour
     private bool pinRaise;
     private bool isSplash;
     private bool isSpare;
-    private bool isFall;
+    [HideInInspector]
+    public bool isFall;
     private bool isPortal;
     private float portalGravity;
 
@@ -52,7 +57,14 @@ public class Pin : MonoBehaviour
 	{
         if (isPortal && !GetComponent<Rigidbody>().isKinematic)
         {
-            portalGravity -= Time.deltaTime * 30f;
+            if (isIronPinHit)
+            {
+                portalGravity -= Time.deltaTime * 300f;
+            }
+            else
+            {
+                portalGravity -= Time.deltaTime * 30f;
+            }
             GetComponent<ConstantForce>().force = new Vector3(0, 0, portalGravity);
         }
         else if (!isPortal)
@@ -97,7 +109,14 @@ public class Pin : MonoBehaviour
         if (collision.gameObject.tag == "Scooper" && !GetComponent<Rigidbody>().isKinematic)
         {
             transform.position = new Vector3(transform.position.x, transform.position.y, collision.contacts[0].point.z - 24f);
-            GetComponent<Rigidbody>().AddForce(0, 0, -1500);
+            if (isIronPinHit)
+            {
+                GetComponent<Rigidbody>().AddForce(0, 0, -15000);
+            }
+            else
+            {
+                GetComponent<Rigidbody>().AddForce(0, 0, -1500);
+            }
         }
         if (collision.gameObject.tag != "Lane" && !GetComponent<Rigidbody>().isKinematic && !isFall)
         {
@@ -115,7 +134,14 @@ public class Pin : MonoBehaviour
         if (collision.gameObject.tag == "Scooper" && !GetComponent<Rigidbody>().isKinematic)
         {
             transform.position = new Vector3(transform.position.x, transform.position.y, collision.contacts[0].point.z - 24f);
-            GetComponent<Rigidbody>().AddForce(0, 0, -300);
+            if (isIronPinHit)
+            {
+                GetComponent<Rigidbody>().AddForce(0, 0, -3000);
+            }
+            else
+            {
+                GetComponent<Rigidbody>().AddForce(0, 0, -300);
+            }
         }
     }
 
@@ -126,7 +152,14 @@ public class Pin : MonoBehaviour
             isFall = true;
             isPortal = false;
             GetComponent<Rigidbody>().useGravity = false;
-            GetComponent<ConstantForce>().force = new Vector3(0, -1.5f, 0);
+            if (isIronPinHit)
+            {
+                GetComponent<ConstantForce>().force = new Vector3(0, -15f, 0);
+            }
+            else
+            {
+                GetComponent<ConstantForce>().force = new Vector3(0, -1.5f, 0);
+            }
         }
         Vector3 splashPosition = new Vector3(transform.position.x, other.transform.position.y, transform.position.z);
         if (other.CompareTag("Fall") && isSplash || other.CompareTag("Gutter") && isSplash || other.CompareTag("Water") && isSplash)
@@ -262,7 +295,7 @@ public class Pin : MonoBehaviour
         GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
         GetComponent<Rigidbody>().Sleep();
         isFall = false;
-        if (DateTime.Now.Month == 10 && GameObject.FindObjectOfType<PinSetter>().isHalloweenXmas || DateTime.Now.Month == 12 && GameObject.FindObjectOfType<PinSetter>().isHalloweenXmas)
+        if (DateTime.Now.Month == 10 && GameObject.FindObjectOfType<PinSetter>().isHalloweenXmas || DateTime.Now.Month == 12 && DateTime.Now.Day <= 25 && GameObject.FindObjectOfType<PinSetter>().isHalloweenXmas)
         {
             pinLight.material = GameObject.FindObjectOfType<PinSetter>().pinOnHalloweenXmas;
         }
@@ -291,7 +324,7 @@ public class Pin : MonoBehaviour
         if (isPinFall != 0)
         {
             gameObject.SetActive(true);
-            if (DateTime.Now.Month == 10 && GameObject.FindObjectOfType<PinSetter>().isHalloweenXmas || DateTime.Now.Month == 12 && GameObject.FindObjectOfType<PinSetter>().isHalloweenXmas)
+            if (DateTime.Now.Month == 10 && GameObject.FindObjectOfType<PinSetter>().isHalloweenXmas || DateTime.Now.Month == 12 && DateTime.Now.Day <= 25 && GameObject.FindObjectOfType<PinSetter>().isHalloweenXmas)
             {
                 pinLight.material = GameObject.FindObjectOfType<PinSetter>().pinOnHalloweenXmas;
             }
@@ -317,6 +350,23 @@ public class Pin : MonoBehaviour
                 isPortal = true;
                 GetComponent<Rigidbody>().useGravity = false;
             }
+        }
+    }
+
+    public void IronPinChange(bool isIronPin)
+    {
+        isIronPinHit = isIronPin;
+        if (isIronPinHit)
+        {
+            GetComponent<Rigidbody>().mass = 3f;
+            normalPin.SetActive(false);
+            ironPin.SetActive(true);
+        }
+        else
+        {
+            GetComponent<Rigidbody>().mass = 0.3f;
+            normalPin.SetActive(true);
+            ironPin.SetActive(false);
         }
     }
 }

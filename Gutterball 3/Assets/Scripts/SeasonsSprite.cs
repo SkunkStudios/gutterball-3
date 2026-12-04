@@ -16,7 +16,7 @@ public class SeasonsSprite : MonoBehaviour
         {
             GetComponent<SpriteRenderer>().sprite = halloweenSprite;
         }
-        else if (DateTime.Now.Month == 12)
+        else if (DateTime.Now.Month == 12 && DateTime.Now.Day <= 25)
         {
             GetComponent<SpriteRenderer>().sprite = xmasSprite;
         }

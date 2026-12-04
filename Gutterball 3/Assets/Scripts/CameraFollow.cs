@@ -31,10 +31,6 @@ public class CameraFollow : MonoBehaviour
                 game.camType = Game.CameraType.ComputerLook;
             }
         }
-        if (game.camType == Game.CameraType.EndCam)
-        {
-            transform.rotation = Quaternion.LookRotation(new Vector3(-transform.position.x, 120 - transform.position.y, -3298.75f - transform.position.z));
-        }
     }
 
     void FixedUpdate ()
@@ -140,6 +136,18 @@ public class CameraFollow : MonoBehaviour
         {
             transform.position = new Vector3(ball.position.x - 59.5f, ball.position.y + 61.25f, transform.position.z);
             transform.rotation = Quaternion.Euler(5, 170, 0);
+        }
+        else if (game.camType == Game.CameraType.EndCam)
+        {
+            transform.position = Vector3.Lerp(transform.position, new Vector3(-GameObject.FindObjectOfType<PinSetter>().winPos.x, GameObject.FindObjectOfType<PinSetter>().winPos.y, GameObject.FindObjectOfType<PinSetter>().winPos.z) + GameObject.FindObjectOfType<PinSetter>().winPull * 1000, 0.025f * Time.fixedDeltaTime);
+        }
+    }
+
+    void LateUpdate()
+    {
+        if (game.camType == Game.CameraType.EndCam)
+        {
+            transform.rotation = Quaternion.LookRotation(new Vector3(-transform.position.x, 120 - transform.position.y, -3298.75f - transform.position.z));
         }
     }
 

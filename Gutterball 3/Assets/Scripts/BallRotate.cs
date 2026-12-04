@@ -23,8 +23,6 @@ public class BallRotate : MonoBehaviour
     {
         if (isRollBall)
         {
-            currentAxis.x -= Input.GetAxis("Mouse Y") * 15;
-            currentAxis.y -= Input.GetAxis("Mouse X") * 15;
             if (currentAxis.x < 0)
             {
                 isNegativeRollX = true;
@@ -41,7 +39,6 @@ public class BallRotate : MonoBehaviour
             {
                 isNegativeRollY = false;
             }
-            transform.Rotate(new Vector3(-Input.GetAxis("Mouse Y"), -Input.GetAxis("Mouse X"), 0) * 100 * Time.deltaTime, Space.World);
         }
         else
         {
@@ -94,6 +91,16 @@ public class BallRotate : MonoBehaviour
         if (Input.GetMouseButtonUp(0))
         {
             isRollBall = false;
+        }
+    }
+
+    void FixedUpdate()
+    {
+        if (isRollBall)
+        {
+            currentAxis.x -= Input.GetAxis("Mouse Y") * 10 / 3;
+            currentAxis.y -= Input.GetAxis("Mouse X") * 10 / 3;
+            transform.Rotate(new Vector3(-Input.GetAxis("Mouse Y"), -Input.GetAxis("Mouse X"), 0) * 100 * Time.fixedDeltaTime, Space.World);
         }
     }
 

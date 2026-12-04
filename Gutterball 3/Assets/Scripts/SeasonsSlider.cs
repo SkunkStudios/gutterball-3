@@ -17,7 +17,7 @@ public class SeasonsSlider : MonoBehaviour
         {
             GetComponent<Slider>().colors = halloweenSlider;
         }
-        else if (DateTime.Now.Month == 12)
+        else if (DateTime.Now.Month == 12 && DateTime.Now.Day <= 25)
         {
             GetComponent<Slider>().colors = xmasSlider;
         }

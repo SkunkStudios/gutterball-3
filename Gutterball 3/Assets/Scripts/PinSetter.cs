@@ -17,7 +17,7 @@ public class PinSetter : MonoBehaviour
     public Vector3 compuPos;
     public Vector2 compuRot;
     public Vector3 winPos;
-    public Vector2 winRot;
+    public Vector3 winPull;
     public Vector3 scordCardPos;
     public float rotSetX;
     public float rotOffset;

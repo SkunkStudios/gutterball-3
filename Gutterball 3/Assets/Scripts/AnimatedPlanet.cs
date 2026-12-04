@@ -6,6 +6,7 @@ public class AnimatedPlanet : MonoBehaviour
 {
 	public float SpeedX, SpeedY;
 	private float CurrX, CurrY;
+
 	// Use this for initialization
 	void Start ()
 	{
@@ -16,10 +17,10 @@ public class AnimatedPlanet : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update ()
+    void FixedUpdate ()
 	{
-        CurrX += Time.deltaTime * SpeedX;
-        CurrY += Time.deltaTime * SpeedY;
+        CurrX += Time.fixedDeltaTime * SpeedX;
+        CurrY += Time.fixedDeltaTime * SpeedY;
         if (CurrX <= -1 || CurrX >= 1)
         {
             CurrX = 0;
