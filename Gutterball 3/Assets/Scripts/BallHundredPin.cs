@@ -588,6 +588,7 @@ public class BallHundredPin : MonoBehaviour
         {
             rigidBody.AddForce(moveMouse.x - direction.x * spin * rigidBody.mass / 3, 0, maxSpeed * speed * 100 / 3);
         }
+        rigidBody.AddTorque(0, 0, moveMouse.x - direction.x * -spin * rigidBody.mass / 3);
         game.PlayClip("Thumbpop");
         game.ballType = GameHundredPin.BallType.ThrowBall;
         game.camType = GameHundredPin.CameraType.DropBall;

@@ -67,6 +67,7 @@ public class Ball : MonoBehaviour
     private float pinTargetSpeed = 1;
     private bool isPortal;
     private float portalGravity;
+    private float rotateSpin;
 
     void Awake()
     {
@@ -892,6 +893,7 @@ public class Ball : MonoBehaviour
         {
             rigidBody.AddForce(moveMouse.x - direction.x * spin * rigidBody.mass / 3, 0, maxSpeed * speed * 100 / 3);
         }
+        rigidBody.AddTorque(0, 0, moveMouse.x - direction.x * -spin * rigidBody.mass / 3);
         game.PlayClip("Thumbpop");
         game.ballType = Game.BallType.ThrowBall;
         game.camType = Game.CameraType.DropBall;
@@ -979,69 +981,69 @@ public class Ball : MonoBehaviour
             {
                 if (spin < 25)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-75f, 0));
+                    rotateSpin = Random.Range(-75f, 0);
                 }
                 else if (spin >= 25 && spin < 50)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-60f, 0));
+                    rotateSpin = Random.Range(-60f, 0);
                 }
                 else if (spin >= 50 && spin < 75)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-45f, 0));
+                    rotateSpin = Random.Range(-45f, 0);
                 }
                 else if (spin >= 75 && spin < 100)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-30f, 0));
+                    rotateSpin = Random.Range(-30f, 0);
                 }
                 else if (spin >= 100)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-15f, 0));
+                    rotateSpin = Random.Range(-15f, 0);
                 }
             }
             else if (transform.position.x < 0)
             {
                 if (spin < 25)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 75f));
+                    rotateSpin = Random.Range(0, 75f);
                 }
                 else if (spin >= 25 && spin < 50)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 60f));
+                    rotateSpin = Random.Range(0, 60f);
                 }
                 else if (spin >= 50 && spin < 75)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 45f));
+                    rotateSpin = Random.Range(0, 45f);
                 }
                 else if (spin >= 75 && spin < 100)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 30f));
+                    rotateSpin = Random.Range(0, 30f);
                 }
                 else if (spin >= 100)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 15f));
+                    rotateSpin = Random.Range(0, 15f);
                 }
             }
             else
             {
                 if (spin < 25)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-75f, 75f));
+                    rotateSpin = Random.Range(-75f, 75f);
                 }
                 else if (spin >= 25 && spin < 50)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-60f, 60f));
+                    rotateSpin = Random.Range(-60f, 60f);
                 }
                 else if (spin >= 50 && spin < 75)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-45f, 45f));
+                    rotateSpin = Random.Range(-45f, 45f);
                 }
                 else if (spin >= 75 && spin < 100)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-30f, 30f));
+                    rotateSpin = Random.Range(-30f, 30f);
                 }
                 else if (spin >= 100)
                 {
-                    rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-15f, 15f));
+                    rotateSpin = Random.Range(-15f, 15f);
                 }
             }
         }
@@ -1065,69 +1067,69 @@ public class Ball : MonoBehaviour
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-87.5f, 0));
+                        rotateSpin = Random.Range(-87.5f, 0);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-70f, 0));
+                        rotateSpin = Random.Range(-70f, 0);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-52.5f, 0));
+                        rotateSpin = Random.Range(-52.5f, 0);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-35f, 0));
+                        rotateSpin = Random.Range(-35f, 0);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-17.5f, 0));
+                        rotateSpin = Random.Range(-17.5f, 0);
                     }
                 }
                 else if (transform.position.x < 0)
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 87.5f));
+                        rotateSpin = Random.Range(0, 87.5f);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 70f));
+                        rotateSpin = Random.Range(0, 70f);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 52.5f));
+                        rotateSpin = Random.Range(0, 52.5f);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 35f));
+                        rotateSpin = Random.Range(0, 35f);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 17.5f));
+                        rotateSpin = Random.Range(0, 17.5f);
                     }
                 }
                 else
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-87.5f, 87.5f));
+                        rotateSpin = Random.Range(-87.5f, 87.5f);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-70f, 70f));
+                        rotateSpin = Random.Range(-70f, 70f);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-52.5f, 52.5f));
+                        rotateSpin = Random.Range(-52.5f, 52.5f);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-35f, 35f));
+                        rotateSpin = Random.Range(-35f, 35f);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-17.5f, 17.5f));
+                        rotateSpin = Random.Range(-17.5f, 17.5f);
                     }
                 }
             }
@@ -1149,69 +1151,69 @@ public class Ball : MonoBehaviour
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-75f, 0));
+                        rotateSpin = Random.Range(-75f, 0);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-60f, 0));
+                        rotateSpin = Random.Range(-60f, 0);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-45f, 0));
+                        rotateSpin = Random.Range(-45f, 0);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-30f, 0));
+                        rotateSpin = Random.Range(-30f, 0);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-15f, 0));
+                        rotateSpin = Random.Range(-15f, 0);
                     }
                 }
                 else if (transform.position.x < 0)
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 75f));
+                        rotateSpin = Random.Range(0, 75f);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 60f));
+                        rotateSpin = Random.Range(0, 60f);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 45f));
+                        rotateSpin = Random.Range(0, 45f);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 30f));
+                        rotateSpin = Random.Range(0, 30f);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 15f));
+                        rotateSpin = Random.Range(0, 15f);
                     }
                 }
                 else
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-75f, 75f));
+                        rotateSpin = Random.Range(-75f, 75f);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-60f, 60f));
+                        rotateSpin = Random.Range(-60f, 60f);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-45f, 45f));
+                        rotateSpin = Random.Range(-45f, 45f);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-30f, 30f));
+                        rotateSpin = Random.Range(-30f, 30f);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-15f, 15f));
+                        rotateSpin = Random.Range(-15f, 15f);
                     }
                 }
             }
@@ -1233,69 +1235,69 @@ public class Ball : MonoBehaviour
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-62.5f, 0));
+                        rotateSpin = Random.Range(-62.5f, 0);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-50f, 0));
+                        rotateSpin = Random.Range(-50f, 0);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-37.5f, 0));
+                        rotateSpin = Random.Range(-37.5f, 0);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-25f, 0));
+                        rotateSpin = Random.Range(-25f, 0);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-12.5f, 0));
+                        rotateSpin = Random.Range(-12.5f, 0);
                     }
                 }
                 else if (transform.position.x < 0)
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 62.5f));
+                        rotateSpin = Random.Range(0, 62.5f);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 50f));
+                        rotateSpin = Random.Range(0, 50f);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 37.5f));
+                        rotateSpin = Random.Range(0, 37.5f);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 25f));
+                        rotateSpin = Random.Range(0, 25f);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 12.5f));
+                        rotateSpin = Random.Range(0, 12.5f);
                     }
                 }
                 else
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-62.5f, 62.5f));
+                        rotateSpin = Random.Range(-62.5f, 62.5f);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-50f, 50f));
+                        rotateSpin = Random.Range(-50f, 50f);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-37.5f, 37.5f));
+                        rotateSpin = Random.Range(-37.5f, 37.5f);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-25f, 25f));
+                        rotateSpin = Random.Range(-25f, 25f);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-12.5f, 12.5f));
+                        rotateSpin = Random.Range(-12.5f, 12.5f);
                     }
                 }
             }
@@ -1317,73 +1319,75 @@ public class Ball : MonoBehaviour
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-50f, 0));
+                        rotateSpin = Random.Range(-50f, 0);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-40f, 0));
+                        rotateSpin = Random.Range(-40f, 0);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-30f, 0));
+                        rotateSpin = Random.Range(-30f, 0);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-20f, 0));
+                        rotateSpin = Random.Range(-20f, 0);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-10f, 0));
+                        rotateSpin = Random.Range(-10f, 0);
                     }
                 }
                 else if (transform.position.x < 0)
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 50f));
+                        rotateSpin = Random.Range(0, 50f);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 40f));
+                        rotateSpin = Random.Range(0, 40f);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 30f));
+                        rotateSpin = Random.Range(0, 30f);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 20f));
+                        rotateSpin = Random.Range(0, 20f);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(0, 10f));
+                        rotateSpin = Random.Range(0, 10f);
                     }
                 }
                 else
                 {
                     if (spin < 25)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-50f, 50f));
+                        rotateSpin = Random.Range(-50f, 50f);
                     }
                     else if (spin >= 25 && spin < 50)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-40f, 40f));
+                        rotateSpin = Random.Range(-40f, 40f);
                     }
                     else if (spin >= 50 && spin < 75)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-30f, 30f));
+                        rotateSpin = Random.Range(-30f, 30f);
                     }
                     else if (spin >= 75 && spin < 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-20f, 20f));
+                        rotateSpin = Random.Range(-20f, 20f);
                     }
                     else if (spin >= 100)
                     {
-                        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * Random.Range(-10f, 10f));
+                        rotateSpin = Random.Range(-10f, 10f);
                     }
                 }
             }
         }
+        rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * rotateSpin);
+        rigidBody.AddTorque(Vector3.forward * spin * rigidBody.mass * -rotateSpin);
         game.PlayClip("Thumbpop");
         game.powerUps = Game.BallPowerUps.Off;
         game.ballType = Game.BallType.ThrowBall;

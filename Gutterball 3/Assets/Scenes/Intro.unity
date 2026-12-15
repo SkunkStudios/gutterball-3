@@ -38,7 +38,6 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -94948,7 +94947,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9821311de72c5340ae22c964087b734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forceX: -450
+  forceX: -451.25
   forceZ: 212500
   isStartForce: 1
   isSleep: 0
@@ -292497,7 +292496,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9821311de72c5340ae22c964087b734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forceX: 475
+  forceX: 470
   forceZ: 225000
   isStartForce: 1
   isSleep: 0
@@ -717568,7 +717567,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9821311de72c5340ae22c964087b734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forceX: -17.5
+  forceX: -22.375
   forceZ: 262500
   isStartForce: 1
   isSleep: 0
@@ -846526,7 +846525,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9821311de72c5340ae22c964087b734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forceX: 312.5
+  forceX: 312.625
   forceZ: 250000
   isStartForce: 1
   isSleep: 0

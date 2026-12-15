@@ -316,7 +316,6 @@ public class Game : MonoBehaviour
     private int addCash = 0;
     public delegate void OnHighscoreListChanged(List<ScoreBowler> list);
     public static event OnHighscoreListChanged onHighscoreListChanged;
-    private float holdDeleteDataTime = 0;
     private int randomIronPin;
 
     void Awake()
@@ -945,18 +944,6 @@ public class Game : MonoBehaviour
     // Update is called once per frame
     void Update ()
 	{
-        if (GameManager.isOpening && GameManager.type == GameManager.GameState.Menu && Application.platform != RuntimePlatform.WebGLPlayer)
-        {
-            if (Input.GetKeyDown(KeyCode.Delete))
-            {
-                holdDeleteDataTime = Time.time + 15;
-            }
-            else if (Input.GetKey(KeyCode.Delete) && Time.time > holdDeleteDataTime)
-            {
-                UnityEngine.Debug.Log("All delete data will restart game.");
-                PlayerPrefs.DeleteAll();
-            }
-        }
         logoLight.color = new Color(1, 1, 1, Random.Range(0f, 1f));
         if (timer < maxTimer && isWaitPin)
         {
@@ -6202,6 +6189,10 @@ public class Game : MonoBehaviour
         {
             GameManager.turnNameIndex4 = gameManager.bowler.Count - 1;
         }
+        PlayerPrefs.SetInt("SavePlayer1", GameManager.turnNameIndex1);
+        PlayerPrefs.SetInt("SavePlayer2", GameManager.turnNameIndex2);
+        PlayerPrefs.SetInt("SavePlayer3", GameManager.turnNameIndex3);
+        PlayerPrefs.SetInt("SavePlayer4", GameManager.turnNameIndex4);
     }
 
     public void NextBowler()
@@ -6238,6 +6229,10 @@ public class Game : MonoBehaviour
         {
             GameManager.turnNameIndex4 = 0;
         }
+        PlayerPrefs.SetInt("SavePlayer1", GameManager.turnNameIndex1);
+        PlayerPrefs.SetInt("SavePlayer2", GameManager.turnNameIndex2);
+        PlayerPrefs.SetInt("SavePlayer3", GameManager.turnNameIndex3);
+        PlayerPrefs.SetInt("SavePlayer4", GameManager.turnNameIndex4);
     }
 
     public void PrevBalls()

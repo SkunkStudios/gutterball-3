@@ -29,6 +29,7 @@ public class IntroRigidbody : MonoBehaviour
         if (isStartForce)
         {
             rigidBody.AddForce(forceX, 0, -forceZ);
+            rigidBody.AddTorque(Vector3.forward * -forceX);
         }
     }
 
@@ -77,5 +78,6 @@ public class IntroRigidbody : MonoBehaviour
     {
         rigidBody.isKinematic = false;
         rigidBody.AddForce(forceX, 0, -forceZ);
+        rigidBody.AddTorque(Vector3.forward * -forceX);
     }
 }
