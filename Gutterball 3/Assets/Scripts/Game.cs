@@ -4815,7 +4815,7 @@ public class Game : MonoBehaviour
                     unlockedAlley.SetActive(true);
                     PlayerPrefs.SetInt("SaveAlleys" + (int)alleyLockType, 2);
                 }
-                if (allPlayers == Players.Computer && gameManager.chooseBalls[gameManager.compuObj[GameManager.turnBallsCPU].cpuIndex].isLock == 1)
+                if (allPlayers == Players.Computer && gameManager.chooseBalls[gameManager.compuObj[GameManager.turnBallsCPU].cpuIndex].isLock == 1 && gameManager.chooseBalls[gameManager.compuObj[GameManager.turnBallsCPU].cpuIndex].lockType == ChooseBall.LockType.Beat)
                 {
                     unlockedText.SetActive(true);
                     unlockedBallBeat.SetActive(true);

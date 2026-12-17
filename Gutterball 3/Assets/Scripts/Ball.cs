@@ -1387,7 +1387,7 @@ public class Ball : MonoBehaviour
             }
         }
         rigidBody.AddForce(Vector3.right * spin * rigidBody.mass * rotateSpin);
-        rigidBody.AddTorque(Vector3.forward * spin * rigidBody.mass * -rotateSpin);
+        rigidBody.AddTorque(Vector3.forward * spin * rigidBody.mass * rotateSpin);
         game.PlayClip("Thumbpop");
         game.powerUps = Game.BallPowerUps.Off;
         game.ballType = Game.BallType.ThrowBall;
